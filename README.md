@@ -2,7 +2,7 @@
 
 **Software Engineer - AI**
 
-Live site: [akashagrawal.dev](https://akashagrawal.dev)
+Live site: [agrawalakash.com](https://agrawalakash.com)
 
 I work backward from real customer problems to build reliable AI products, backend services, and cloud systems. This site shows that work: products I am building now, plus case studies you can run in the browser.
 
@@ -20,10 +20,10 @@ Four case studies include an in-browser demo. Each one starts with the problem, 
 
 | Case study | Demo | What it does |
 | --- | --- | --- |
-| [NL2SQL Agent](https://akashagrawal.dev/work/nl2sql-agent) | Real SQL | Turns a question into verified SQL, then repairs bad queries |
-| [Content protection](https://akashagrawal.dev/work/content-protection) | Real encryption | Encrypts an article and revokes access in under a second |
-| [LambdaLens](https://akashagrawal.dev/work/lambdalens) | Simulation | Runs a serverless video pipeline and shows the cost cut |
-| [Particle tracking](https://akashagrawal.dev/work/particle-tracking) | Simulation | Keeps identity on thousands of particles through occlusion |
+| [NL2SQL Agent](https://agrawalakash.com/work/nl2sql-agent) | Real SQL | Turns a question into verified SQL, then repairs bad queries |
+| [Content protection](https://agrawalakash.com/work/content-protection) | Real encryption | Encrypts an article and revokes access in under a second |
+| [LambdaLens](https://agrawalakash.com/work/lambdalens) | Simulation | Runs a serverless video pipeline and shows the cost cut |
+| [Particle tracking](https://agrawalakash.com/work/particle-tracking) | Simulation | Keeps identity on thousands of particles through occlusion |
 
 Demos are labeled as real logic, simulation, or an abstracted model. None of them use live production data.
 

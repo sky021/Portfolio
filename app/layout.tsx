@@ -5,7 +5,7 @@ import Footer from '@/components/Footer'
 import { ThemeProvider, themeInitScript } from '@/components/ThemeProvider'
 import { profile } from '@/content/work'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://akashagrawal.dev'
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://agrawalakash.com'
 
 const description =
   'Akash Agrawal is a Software Engineer - AI who works backward from customer problems to build reliable AI products, backend services, and cloud systems.'

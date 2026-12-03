@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import { caseStudies } from '@/content/work'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://portfolio-akash-agrawal.vercel.app'
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://agrawalakash.com'
   const lastModified = new Date()
 
   return [
