@@ -5,15 +5,15 @@ import Footer from '@/components/Footer'
 import { ThemeProvider, themeInitScript } from '@/components/ThemeProvider'
 import { profile } from '@/content/work'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://agrawalakash.com'
+const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://agrawalakash.com').origin
 
-const description =
-  'Akash Agrawal is a Software Engineer - AI who works backward from customer problems to build reliable AI products, backend services, and cloud systems.'
+const description = profile.bio
+const title = 'Akash Agrawal | Software Engineer – AI, Backend & Cloud'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Akash Agrawal | Software Engineer - AI',
+    default: title,
     template: '%s | Akash Agrawal',
   },
   description,
@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     'AI Engineer',
     'Machine Learning Engineer',
     'Backend Engineer',
+    'Cloud Engineer',
+    'Full-Stack Engineer',
     'LangChain',
     'RAG',
     'FastAPI',
@@ -40,13 +42,13 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: siteUrl,
-    title: 'Akash Agrawal | Software Engineer - AI',
+    title,
     description,
     siteName: `${profile.name} · Portfolio`,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Akash Agrawal | Software Engineer - AI',
+    title,
     description,
   },
   robots: {
@@ -80,7 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     name: profile.name,
     url: siteUrl,
     image: `${siteUrl}/images/Photo.png`,
-    jobTitle: 'Software Engineer - AI',
+    jobTitle: 'Software Engineer',
     description: profile.bio,
     email: profile.email,
     sameAs: [profile.links.linkedin, profile.links.github],
@@ -92,7 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // Locality only: a street address does not belong on a public portfolio.
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Mesa',
+      addressLocality: 'Tempe',
       addressRegion: 'AZ',
       addressCountry: 'US',
     },
@@ -121,7 +123,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-accent-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-accent-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
           >
             Skip to content
           </a>

@@ -138,7 +138,7 @@ export default function ArchitectureDiagram({
 
   return (
     <figure ref={ref} className={className}>
-      <div className="surface scrollbar-slim overflow-x-auto p-4 sm:p-6">
+      <div tabIndex={0} role="region" aria-label="Architecture diagram" className="surface scrollbar-slim overflow-x-auto p-4 sm:p-6">
         <svg
           viewBox={`0 0 ${width} ${height}`}
           width="100%"

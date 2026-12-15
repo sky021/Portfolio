@@ -9,7 +9,7 @@ export default function Skills() {
         <div className="max-w-2xl">
           <p className="label-mono">Technical depth</p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink-900 text-balance dark:text-ink-50 sm:text-4xl">
-            Grouped by what I actually use them for
+            Technical Skills
           </h2>
         </div>
 
@@ -35,7 +35,10 @@ export default function Skills() {
           ))}
         </div>
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2">
+        <h2 className="mt-14 text-2xl font-bold tracking-tight text-ink-900 dark:text-ink-50 sm:text-3xl">
+          Education and Achievements
+        </h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {education.map((entry, index) => (
             <Reveal key={entry.degree} delay={index * 70}>
               <div className="surface h-full p-5">
@@ -46,8 +49,8 @@ export default function Skills() {
                     <p className="mt-0.5 text-[14px] text-ink-600 dark:text-ink-400">
                       {entry.school} · {entry.location}
                     </p>
-                    <p className="mt-0.5 font-mono text-[12px] text-ink-500 dark:text-ink-500">
-                      {entry.period}
+                    <p className="mt-0.5 font-mono text-[12px] text-ink-500 dark:text-ink-400">
+                      {entry.period}{entry.gpa && ` · GPA ${entry.gpa}`}
                     </p>
                     <p className="mt-2.5 text-[13px] leading-relaxed text-ink-500 dark:text-ink-400">
                       {entry.courses.join(' · ')}

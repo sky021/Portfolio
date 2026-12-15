@@ -1,35 +1,23 @@
 import Link from 'next/link'
-import { caseStudies, featuredCaseStudies } from '@/content/work'
+import { engineeringStudies, featuredCaseStudies } from '@/content/work'
 import { ArrowRightIcon, SparkIcon } from '@/components/icons'
 import Reveal from '@/components/Reveal'
 import WorkPreview from '@/components/WorkPreview'
 import CurrentProjects from '@/components/CurrentProjects'
 
 export default function SelectedWork() {
-  const remaining = caseStudies.length - featuredCaseStudies.length
+  const remaining = engineeringStudies.length - featuredCaseStudies.length
 
   return (
     <section id="work" className="py-20 sm:py-28">
       <div className="container-page">
-        <div className="max-w-2xl">
-          <p className="label-mono">Selected work</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink-900 text-balance dark:text-ink-50 sm:text-4xl">
-            Work that starts with the problem
-          </h2>
-          <p className="mt-3 text-[17px] leading-relaxed text-ink-600 dark:text-ink-400">
-            I start with what people need, then build the smallest reliable system that solves it.
-          </p>
-        </div>
-
-        <div className="mt-12">
-          <CurrentProjects />
-        </div>
+        <CurrentProjects />
 
         <div className="mt-16 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="label-mono">Case studies</p>
+            <p className="label-mono">Interactive demos</p>
             <h2 className="mt-3 text-2xl font-bold tracking-tight text-ink-900 text-balance dark:text-ink-50 sm:text-3xl">
-              Four systems you can run in your browser
+              Engineering Case Studies
             </h2>
             <p className="mt-3 text-[16px] leading-relaxed text-ink-600 dark:text-ink-400">
               Working demos with the architecture, decisions, and tradeoffs behind each system.
@@ -37,9 +25,9 @@ export default function SelectedWork() {
           </div>
           <Link
             href="/work"
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-accent-700 hover:text-accent-600 dark:text-accent-300"
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-accent-700 hover:text-accent-800 dark:hover:text-accent-200 dark:text-accent-300"
           >
-            All {caseStudies.length} case studies
+            All {engineeringStudies.length} case studies
             <ArrowRightIcon className="h-4 w-4" />
           </Link>
         </div>
@@ -79,13 +67,13 @@ export default function SelectedWork() {
                         <strong className="font-mono font-semibold text-ink-800 dark:text-ink-100">
                           {outcome.value}
                         </strong>
-                        {outcome.label.toLowerCase()}
+                        {outcome.label}
                       </span>
                     ))}
                   </div>
 
                   <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-700 dark:text-accent-300">
-                    Open case study
+                    Explore the demo and architecture
                     <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
                 </Link>
@@ -96,8 +84,8 @@ export default function SelectedWork() {
 
         {remaining > 0 && (
           <p className="mt-6 text-sm text-ink-500 dark:text-ink-400">
-            Plus {remaining} more covering financial-systems middleware at CITI Bank and a
-            ten-million-record master data pipeline at Avery Dennison.{' '}
+            Explore {remaining} more case studies, including legal-risk detection, course generation,
+            financial automation, and customer data consolidation.{' '}
             <Link
               href="/work"
               className="font-semibold text-accent-700 hover:underline dark:text-accent-300"

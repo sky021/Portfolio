@@ -13,7 +13,7 @@
  * where localhost resolves to ::1 first every request would fail to connect.
  */
 
-import { caseStudies, currentProjects, profile } from '../content/work.ts'
+import { caseStudies, currentProjects, profile, roles } from '../content/work.ts'
 
 const base = (process.argv[2] ?? 'http://127.0.0.1:3000').replace(/\/$/, '')
 
@@ -30,7 +30,10 @@ const expectations: Expectation[] = [
     path: '/',
     contentType: 'text/html',
     contains: [
-      profile.headline,
+      profile.headline.replaceAll('&', '&amp;'),
+      'https://regaliapasson.com/',
+      '/work/regalia-pass-on',
+      'Independent Products',
       'Selected work',
       'Experience',
       ...currentProjects.map((project) => project.title),
@@ -39,14 +42,14 @@ const expectations: Expectation[] = [
   {
     path: '/work',
     contentType: 'text/html',
-    contains: ['Case studies', ...currentProjects.map((project) => project.title)],
+    contains: ['Engineering Case Studies', ...caseStudies.map((study) => `/work/${study.slug}`), ...currentProjects.map((project) => project.title)],
   },
   ...caseStudies.map((study) => ({
     path: `/work/${study.slug}`,
     contentType: 'text/html',
     contains: [study.title],
   })),
-  { path: '/sitemap.xml', contentType: 'xml', contains: ['<urlset'] },
+  { path: '/sitemap.xml', contentType: 'xml', contains: ['<urlset', ...caseStudies.map((study) => `/work/${study.slug}</loc>`)] },
   { path: '/robots.txt', contentType: 'text/plain', contains: ['Sitemap:'] },
   { path: '/opengraph-image', contentType: 'image/' },
   { path: '/Akash_Agrawal.pdf', contentType: 'application/pdf' },
@@ -100,6 +103,22 @@ for (const expectation of expectations) {
 
   for (const needle of expectation.contains ?? []) {
     report(body.includes(needle), `${expectation.path} contains "${needle}"`)
+  }
+
+  if (expectation.path === '/') {
+    const experience = body.match(/<section id="experience"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? ''
+    for (const slug of roles.flatMap((role) => role.caseStudies)) {
+      report(experience.includes(`href="/work/${slug}"`), `experience links to ${slug}`)
+    }
+  }
+
+  if (expectation.path === '/work') {
+    const main = body.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? ''
+    for (const study of caseStudies) {
+      const count = main.split(`href="/work/${study.slug}"`).length - 1
+      report(count === 1, `one index link for ${study.slug}`, `found ${count}`)
+    }
+    report(main.includes('mAP') && main.includes('AI-adoption'), 'metric capitalization')
   }
 
   // Any local asset the page references must resolve. This is what caught the

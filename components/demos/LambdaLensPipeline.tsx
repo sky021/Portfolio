@@ -276,7 +276,7 @@ export default function LambdaLensPipeline() {
         title="LambdaLens Pipeline"
         subtitle="Frames arrive faster than any single worker can handle. Watch the queue absorb the burst and concurrency scale to meet it."
         kind="simulation"
-        note="Simulation. The topology follows the project architecture documented in the resume. Frames, logs, cold-start timings, and processing timings are illustrative. The relative cost model is calibrated only to the reported 50% cost reduction."
+        note="Simulation. The architecture, frames, logs, cold-start timings, and processing timings are illustrative. The relative cost model is calibrated only to the reported 50% cost reduction."
         controls={
           <>
             <div className="flex rounded-lg border border-ink-200 p-0.5 dark:border-ink-800">
@@ -288,7 +288,7 @@ export default function LambdaLensPipeline() {
                   className={`rounded-md px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-wider transition-colors ${
                     profileId === id
                       ? 'bg-accent-500/15 text-accent-700 dark:text-accent-300'
-                      : 'text-ink-500 hover:text-ink-700 dark:hover:text-ink-300'
+                      : 'text-ink-500 hover:text-ink-700 dark:text-ink-400 dark:hover:text-ink-300'
                   }`}
                 >
                   {id}
@@ -317,7 +317,7 @@ export default function LambdaLensPipeline() {
           </div>
         }
       >
-        <div className="scrollbar-slim -mx-1 overflow-x-auto px-1">
+        <div tabIndex={0} role="region" aria-label="Pipeline diagram" className="scrollbar-slim -mx-1 overflow-x-auto px-1">
           <Topology view={view} />
         </div>
 
@@ -357,16 +357,16 @@ export default function LambdaLensPipeline() {
             </div>
 
             <div className="mt-2.5 rounded-lg border border-ink-200 bg-ink-950 p-3 dark:border-ink-800">
-              <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-ink-500">
+              <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-ink-400">
                 CloudWatch log stream
               </p>
-              <div className="scrollbar-slim h-40 overflow-y-auto font-mono text-[11px] leading-relaxed">
+              <div tabIndex={0} role="region" aria-label="Simulated logs" className="scrollbar-slim h-40 overflow-y-auto font-mono text-[11px] leading-relaxed">
                 {view.logs.length === 0 && (
-                  <p className="text-ink-600">Waiting for the first invocation…</p>
+                  <p className="text-ink-400">Waiting for the first invocation…</p>
                 )}
                 {view.logs.map((line) => (
                   <p key={line.id} className="whitespace-nowrap">
-                    <span className="text-ink-600">{line.time}</span>{' '}
+                    <span className="text-ink-400">{line.time}</span>{' '}
                     <span className={line.level === 'WARN' ? 'text-amber-400' : 'text-emerald-400'}>
                       {line.level}
                     </span>{' '}

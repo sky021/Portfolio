@@ -1,10 +1,9 @@
 import { credentials } from '@/content/work'
-import { ArrowUpRightIcon, AwardIcon, GraduationIcon, UsersIcon } from '@/components/icons'
+import { ArrowUpRightIcon, AwardIcon, UsersIcon } from '@/components/icons'
 import Reveal from '@/components/Reveal'
 
 const iconFor = {
   award: AwardIcon,
-  education: GraduationIcon,
   community: UsersIcon,
 }
 
@@ -12,8 +11,8 @@ export default function Credentials() {
   return (
     <section aria-label="Credentials" className="border-t border-ink-200 py-16 dark:border-ink-800">
       <div className="container-page">
-        <p className="label-mono mb-8">Recognition</p>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <p className="label-mono mb-8">Achievements</p>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {credentials.map((item, index) => {
             const Icon = iconFor[item.kind]
             const card = (

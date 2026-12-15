@@ -8,7 +8,7 @@ import { ImageResponse } from 'next/og'
  */
 
 export const runtime = 'nodejs'
-export const alt = 'Akash Agrawal | Software Engineer - AI'
+export const alt = 'Akash Agrawal | Software Engineer – AI, Backend & Cloud'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -48,7 +48,7 @@ export default function OpengraphImage() {
                 display: 'flex',
               }}
             />
-            Software Engineer - AI
+            Software Engineer – AI, Backend & Cloud
           </div>
 
           <div
@@ -74,16 +74,15 @@ export default function OpengraphImage() {
               display: 'flex',
             }}
           >
-            I work backward from customer problems to build reliable AI products, backend services,
-            and cloud systems.
+            Software Engineer at NewsGenie and creator of Regalia Pass On, a marketplace for graduation attire.
           </div>
         </div>
 
         <div style={{ display: 'flex', gap: '20px' }}>
           {[
-            { value: '95%', label: 'faster analysis' },
-            { value: '1,000+', label: 'hours automated / yr' },
-            { value: 'Top 2.4%', label: 'ICPC 2019' },
+            { value: '95%', label: 'less analysis time' },
+            { value: '1,000+', label: 'hours saved yearly on courses' },
+            { value: '10M', label: 'records consolidated' },
           ].map((item) => (
             <div
               key={item.label}

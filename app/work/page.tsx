@@ -1,14 +1,18 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { caseStudies } from '@/content/work'
+import { engineeringStudies } from '@/content/work'
 import { ArrowRightIcon, SparkIcon } from '@/components/icons'
 import Reveal from '@/components/Reveal'
 import CurrentProjects from '@/components/CurrentProjects'
 
+const description = 'Explore Regalia Pass On and engineering case studies in applied AI, backend systems, cloud infrastructure, and data engineering.'
+
 export const metadata: Metadata = {
   title: 'Work',
-  description:
-    'Products in active development and case studies covering applied AI, backend systems, cloud infrastructure, and data engineering.',
+  description,
+  alternates: { canonical: '/work' },
+  openGraph: { title: 'Work | Akash Agrawal', description, url: '/work' },
+  twitter: { card: 'summary_large_image', title: 'Work | Akash Agrawal', description },
 }
 
 export default function WorkIndexPage() {
@@ -17,11 +21,10 @@ export default function WorkIndexPage() {
       <header className="max-w-3xl">
         <p className="label-mono">Work</p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight text-ink-900 text-balance dark:text-ink-50 sm:text-5xl">
-          Products and systems built around real needs
+          Products and case studies
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-ink-600 dark:text-ink-400">
-          Current products show where I am headed. Completed case studies show how I make
-          engineering decisions under real constraints.
+          Visit my live product, try four browser demos, or explore the decisions behind each project.
         </p>
       </header>
 
@@ -31,17 +34,17 @@ export default function WorkIndexPage() {
 
       <section aria-labelledby="case-studies-heading" className="mt-16">
         <div className="max-w-2xl">
-          <p className="label-mono">Case studies</p>
+          <p className="label-mono">Architecture and outcomes</p>
           <h2
             id="case-studies-heading"
             className="mt-3 text-2xl font-bold tracking-tight text-ink-900 dark:text-ink-50 sm:text-3xl"
           >
-            Decisions, tradeoffs, and measurable outcomes
+            Engineering Case Studies
           </h2>
         </div>
 
         <ul className="mt-8 grid gap-5 sm:grid-cols-2">
-          {caseStudies.map((study, index) => (
+          {engineeringStudies.map((study, index) => (
             <li key={study.slug}>
               <Reveal delay={index * 70} className="h-full">
                 <Link
@@ -68,12 +71,12 @@ export default function WorkIndexPage() {
                   </p>
 
                   <div className="mt-4 flex flex-wrap gap-1.5">
-                    {study.outcomes.slice(0, 3).map((outcome) => (
+                    {study.outcomes.map((outcome) => (
                       <span key={outcome.label} className="chip">
                         <strong className="font-mono font-semibold text-ink-800 dark:text-ink-100">
                           {outcome.value}
                         </strong>
-                        {outcome.label.toLowerCase()}
+                        {outcome.label}
                       </span>
                     ))}
                   </div>

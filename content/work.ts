@@ -65,12 +65,11 @@ export type CaseStudy = {
   role: string
   featured: boolean
   demo?: DemoKey
-  /** Shown on the demo frame when the demo is illustrative rather than live. */
-  demoNote?: string
   problem: string
   constraints: string[]
   approach: string[]
-  diagram: Diagram
+  roadmap?: string
+  diagram?: Diagram
   decisions: Decision[]
   outcomes: Metric[]
   stack: { group: string; items: string[] }[]
@@ -88,11 +87,12 @@ export type Role = {
   summary: string
   highlights: string[]
   stack: string[]
-  caseStudy?: string
+  caseStudies: string[]
 }
 
 export type CurrentProject = {
   title: string
+  caseStudy?: string
   status: string
   summary: string
   problem: string
@@ -101,44 +101,43 @@ export type CurrentProject = {
 
 export const profile = {
   name: 'Akash Agrawal',
-  /** Primary positioning line. Deliberately one discipline, not three. */
-  headline: 'Software Engineer - AI',
+  headline: 'Software Engineer | AI, Backend & Cloud',
   subhead:
-    'I work backward from real customer problems to build reliable AI products, backend services, and cloud systems that create measurable value.',
-  bio: 'Software Engineer - AI at NewsGenie, building real-time content protection for publishers. Currently building Regalia Pass On and rebuilding ReFocus.AI for public launch.',
-  location: 'Mesa, AZ, open to relocation',
-  email: 'agrawal.akash@asu.edu',
+    'I build software that solves real customer problems. My experience spans production AI applications, backend services, and cloud infrastructure, from automating complex workflows to processing millions of records and building products from the ground up.',
+  bio: 'Akash Agrawal is a software engineer at NewsGenie with experience in applied AI, backend engineering, cloud infrastructure, and product development.',
+  location: 'Tempe, AZ | Open to relocation',
+  email: 'agrawalakash021@gmail.com',
   phone: '+1 (480) 589-7445',
   links: {
     linkedin: 'https://linkedin.com/in/akashagrawal021',
     github: 'https://github.com/sky021',
     resume: '/Akash_Agrawal.pdf',
   },
-  /** Three hardest-hitting proof points, surfaced immediately under the hero. */
   proof: [
-    { value: '95%', label: 'analysis time cut', detail: '40 hours to 2 hours per cycle' },
-    { value: '1,000+', label: 'hours automated / yr', detail: 'agentic content pipeline' },
-    { value: 'Top 2.4%', label: 'ICPC 2019', detail: '239th of 10,000 teams worldwide' },
+    { value: '1,000+', label: 'hours saved annually through AI-powered course generation' },
+    { value: '10M', label: 'customer records processed and consolidated' },
+    { value: '95%', label: 'reduction in research analysis time' },
   ] satisfies Metric[],
 }
 
+export const regalia = {
+  title: 'Regalia Pass On',
+  status: 'Live product',
+  caseStudy: 'regalia-pass-on',
+  summary:
+    'Built and launched an online marketplace connecting graduating students who no longer need their academic regalia with students preparing for graduation.',
+  problem:
+    'Graduation attire is expensive and often worn only once, while incoming graduates face the same expense every year.',
+  links: [{ label: 'Visit Live Product', href: 'https://regaliapasson.com/' }],
+}
+
 export const currentProjects: CurrentProject[] = [
-  {
-    title: 'Regalia Pass On',
-    status: 'In active development',
-    summary:
-      'A student marketplace for passing academic regalia on to current students. Deployment is coming soon.',
-    problem:
-      'Graduation attire is expensive, used briefly, and often left unused while the next class needs it.',
-    links: [
-      { label: 'View source', href: 'https://github.com/sky021/regalia-pass-on' },
-    ],
-  },
+  regalia,
   {
     title: 'ReFocus.AI',
-    status: 'Hackathon prototype, now rebuilding',
+    status: 'Hackathon prototype',
     summary:
-      'A productivity app that uses psychology-informed, real-time nudges to help people recover from distraction. I am continuously improving it for a public launch.',
+      'A productivity app that uses psychology-informed, real-time nudges to help people recover from distraction.',
     problem:
       'Most productivity tools block distractions without helping people understand and recover from losing focus.',
     links: [
@@ -149,84 +148,79 @@ export const currentProjects: CurrentProject[] = [
 ]
 
 export const impactMetrics: Metric[] = [
-  { value: '95', label: 'Percent faster analysis', detail: '40hr to 2hr per research cycle' },
-  { value: '1000', label: 'Hours automated yearly', detail: 'Multi-LLM review pipeline' },
-  { value: '10', label: 'Million records consolidated', detail: 'Enterprise MDM migration' },
-  { value: '50', label: 'Percent cloud cost cut', detail: 'Optimized Lambda container builds' },
-  { value: '99.9', label: 'Percent uptime held', detail: 'CloudWatch-backed observability' },
-  { value: '3500', label: 'Entities tracked per run', detail: '0.82 mAP multi-object tracking' },
+  { value: '95%', label: 'Less research analysis time', detail: '40 hours to 2 hours per cycle' },
+  { value: '1,000+', label: 'Hours saved annually', detail: '34 AI-adoption courses generated' },
+  { value: '10M', label: 'Records consolidated', detail: '2.5M unique customer profiles' },
+  { value: '50%', label: 'Lower cloud costs', detail: 'LambdaLens' },
+  { value: '96 of 100', label: 'Test bots blocked', detail: 'In under 1 second' },
+  { value: '3,500+', label: 'Soil particles tracked', detail: '0.82 mAP' },
 ]
 
 export const roles: Role[] = [
   {
     company: 'NewsGenie, Inc.',
-    title: 'Software Engineer - AI',
+    title: 'Software Engineer',
     location: 'Mesa, AZ',
-    period: 'Feb 2026 to Present',
+    period: 'February 2026 – Present',
     start: '2026',
     current: true,
     summary:
-      'Building a real-time content protection service that lets publishers encrypt digital content and revoke access from bots and scrapers in under a second.',
+      'Building AI-powered products and backend services that help publishers protect digital content, reduce editorial risks, and automate content workflows.',
     highlights: [
-      'Built a real-time content protection service for publishers to encrypt and revoke access to digital content against unauthorized bots and scrapers, using FastAPI, React, MongoDB, Redis, and AWS KMS.',
-      'Designed per-user, per-article access control with sub-second revocation, blocking 7 distinct bot categories for publisher customers across service boundaries.',
-      'Built an agentic content pipeline using LangChain with multi-LLM orchestration and automated review gates, cutting manual workflow by 1,000+ hours annually.',
+      'Enabled pre-publication legal-risk checks across 6 countries by building an AI tool that identifies risky phrases and suggests safer wording.',
+      'Saved 1,000+ hours annually by automating the creation of 34 AI-adoption courses using Claude and ElevenLabs.',
+      'Built a content protection service that controls how readers and AI agents access publisher content, blocking 96 of 100 test bots in under a second.',
     ],
-    stack: ['FastAPI', 'React', 'MongoDB', 'Redis', 'AWS KMS', 'LangChain'],
-    caseStudy: 'content-protection',
+    stack: ['Python', 'FastAPI', 'LangChain', 'Claude', 'ElevenLabs', 'MongoDB Atlas', 'Neo4j', 'Redis', 'AWS KMS', 'RAGAS', 'Datadog', 'CloudWatch'],
+    caseStudies: ['legal-risk-detection', 'ai-course-generation', 'content-protection'],
   },
   {
     company: 'Arizona State University',
     title: 'AI Engineer',
     location: 'Tempe, AZ',
-    period: 'Aug 2024 to Jul 2025',
+    period: 'August 2024 – July 2025',
     start: '2024',
     summary:
-      'Replaced a manual geotechnical research workflow with a serverless deep learning pipeline and a multi-object tracker that follows thousands of soil particles across video.',
+      'Built computer vision and serverless deep learning systems to help civil engineers analyze soil behavior under vehicle loads and assess bridge safety.',
     highlights: [
-      'Architected a deep learning pipeline on AWS Lambda and S3 to reduce data analysis time by 95% (40hr to 2hr per cycle).',
-      'Engineered a multi-object tracking system using FairMOT and YOLOv8 to process 3500+ entities at 0.82 mAP.',
-      'Standardized deployment environments using Docker and Terraform to eliminate config drift and cut setup time by 90%.',
-      'Implemented system observability using AWS CloudWatch to ensure 99.9% uptime and accelerate incident resolution.',
+      'Enabled engineers to track 3,500+ soil particles at 0.82 mAP using YOLOv8 and FairMOT.',
+      'Reduced research analysis time from 40 hours to 2 hours by building a serverless deep learning pipeline on AWS.',
+      'Cut environment setup time by 90% and reduced configuration mismatches by standardizing deployments with Docker and Terraform.',
     ],
-    stack: ['Python', 'PyTorch', 'FairMOT', 'YOLOv8', 'AWS Lambda', 'Terraform'],
-    caseStudy: 'particle-tracking',
+    stack: ['Python', 'PyTorch', 'FairMOT', 'YOLOv8', 'AWS Lambda', 'S3', 'Docker', 'Terraform', 'CloudWatch'],
+    caseStudies: ['particle-tracking'],
   },
   {
     company: 'LTIMindtree',
-    client: 'CITI Bank',
+    client: 'Citi',
     title: 'Software Engineer',
     location: 'Remote',
-    period: 'Jan 2023 to Nov 2023',
+    period: 'January 2023 – November 2023',
     start: '2023',
-    summary:
-      'Automated configuration management for financial systems behind hardened middleware, with SSO, role-based access control, and a full audit trail.',
+    summary: 'Worked on financial systems where access to sensitive data needed to be traceable.',
     highlights: [
-      'Developed secure, scalable middleware using Node.js and Angular to automate config management for financial systems.',
-      'Accelerated data processing by 35% through Oracle PL/SQL optimization, RESTful API integration, and parallel execution logic.',
-      'Hardened application security by implementing SSO, RBAC, and full audit logging to protect sensitive financial data.',
-      'Deployed an end-to-end CI/CD pipeline using Jenkins, Docker, Kubernetes, and SonarQube with enforced code reviews.',
+      'Replaced manual configuration changes across financial systems by building automation middleware.',
+      'Improved financial data processing speed by 35% through Oracle PL/SQL optimization and REST API integration.',
+      'Secured access to sensitive financial data through single sign-on, role-based access control, and audit logging.',
     ],
-    stack: ['Node.js', 'Angular', 'Oracle PL/SQL', 'Jenkins', 'Kubernetes', 'SonarQube'],
-    caseStudy: 'financial-middleware',
+    stack: ['Node.js', 'Angular', 'Oracle PL/SQL', 'REST APIs', 'SSO', 'RBAC', 'Jenkins', 'Docker', 'Kubernetes', 'SonarQube'],
+    caseStudies: ['financial-middleware'],
   },
   {
     company: 'LTIMindtree',
     client: 'Avery Dennison',
-    title: 'Software Engineer - Data',
+    title: 'Software Engineer',
     location: 'Remote',
-    period: 'Aug 2021 to Dec 2022',
+    period: 'August 2021 – December 2022',
     start: '2021',
-    summary:
-      'Consolidated ten million customer records scattered across regional systems into a single trusted master data set feeding downstream CRM and analytics.',
+    summary: 'Built a master data pipeline to give the business a single view of each customer.',
     highlights: [
-      'Engineered an enterprise MDM pipeline using Informatica (ETL) to consolidate 10M global customer records for unified CRM.',
-      'Boosted legacy pipeline efficiency by 30% through data enrichment using Python, Oracle PL/SQL, and REST APIs.',
-      'Enhanced data reliability using automated validation testing and deduplication logic to improve governance metrics by 4x.',
-      'Delivered 2.5M golden customer records to downstream systems to enable AI-driven analytics across Oracle CRM/CX.',
+      'Consolidated 10M fragmented records into 2.5M unique customer profiles.',
+      'Improved legacy data pipeline efficiency by 30% through data enrichment.',
+      'Improved data-quality metrics by 4x through automated validation and deduplication.',
     ],
-    stack: ['Informatica', 'Python', 'Oracle PL/SQL', 'REST APIs', 'Oracle CRM/CX'],
-    caseStudy: 'master-data-pipeline',
+    stack: ['Informatica', 'ETL', 'MDM', 'Python', 'Oracle PL/SQL', 'REST APIs', 'Oracle CRM/CX'],
+    caseStudies: ['master-data-pipeline'],
   },
 ]
 
@@ -235,7 +229,8 @@ export const education = [
     degree: 'M.S. Computer Science',
     school: 'Arizona State University',
     location: 'Tempe, AZ',
-    period: 'Dec 2025',
+    period: 'December 2025',
+    gpa: '4.0/4.0',
     courses: [
       'Statistical Machine Learning',
       'Cloud Computing',
@@ -261,11 +256,11 @@ export const education = [
 
 export const skillGroups = [
   {
-    group: 'Languages',
+    group: 'Programming Languages',
     items: ['Python', 'JavaScript', 'TypeScript', 'Java', 'SQL', 'C#', 'C/C++', 'Bash'],
   },
   {
-    group: 'AI & ML',
+    group: 'AI & Machine Learning',
     items: [
       'LangChain',
       'LangGraph',
@@ -276,57 +271,44 @@ export const skillGroups = [
       'OpenCV',
       'YOLOv8',
       'FairMOT',
-      'RAGAS',
+      'Claude', 'ElevenLabs', 'Prompt engineering', 'Multi-agent orchestration',
     ],
   },
   {
     group: 'Backend & APIs',
-    items: ['FastAPI', 'Node.js', 'Next.js', 'React', 'GraphQL', 'REST', 'Spring Boot', '.NET', 'Angular'],
+    items: ['FastAPI', 'Node.js', 'GraphQL', 'REST APIs', 'Spring Boot', '.NET', 'SSO', 'RBAC'],
   },
   {
-    group: 'Cloud & Infra',
-    items: [
-      'AWS Lambda',
-      'AWS S3',
-      'AWS KMS',
-      'CloudWatch',
-      'Docker',
-      'Kubernetes',
-      'Terraform',
-      'Jenkins',
-      'SonarQube',
-    ],
+    group: 'Frontend Development',
+    items: ['React', 'Next.js', 'Angular', 'Streamlit'],
   },
   {
-    group: 'Data',
+    group: 'Cloud & DevOps',
+    items: ['AWS Lambda', 'AWS S3', 'AWS KMS', 'Docker', 'Kubernetes', 'Terraform', 'Jenkins', 'CI/CD', 'GitHub', 'Netlify'],
+  },
+  {
+    group: 'Observability & Quality',
+    items: ['CloudWatch', 'Datadog', 'SonarQube', 'RAGAS'],
+  },
+  {
+    group: 'Databases & Data Engineering',
     items: [
-      'PostgreSQL',
-      'MySQL',
-      'Oracle DB',
-      'SQLite',
-      'MongoDB',
-      'Redis',
-      'ChromaDB',
-      'Informatica ETL',
+      'PostgreSQL', 'Supabase', 'MySQL', 'Oracle DB', 'PL/SQL', 'SQLite', 'MongoDB Atlas',
+      'Redis', 'ChromaDB', 'pgvector', 'Neo4j', 'Informatica', 'ETL', 'MDM', 'Oracle CRM/CX',
     ],
   },
 ]
 
 export const credentials = [
   {
-    title: 'ICPC 2019: 239th of 10,000 teams',
-    detail: 'International Collegiate Programming Contest, top 2.4% worldwide.',
+    title: 'ICPC 2019 · Rank 239',
+    detail: 'International Collegiate Programming Contest.',
     kind: 'award' as const,
   },
   {
     title: 'Super Crew Award at LTIMindtree',
     detail: 'Recognized for technical excellence and cross-team collaboration.',
     kind: 'award' as const,
-  },
-  {
-    title: 'M.S. Computer Science at Arizona State University',
-    detail: 'Statistical Machine Learning, Cloud Computing, Data Processing at Scale.',
-    kind: 'education' as const,
   },
   {
     title: 'Communities',
@@ -336,7 +318,7 @@ export const credentials = [
   {
     title: 'InnovationHacks 2025 participant',
     detail:
-      'Built the ReFocus.AI productivity assistant during the 24-hour ASU hackathon, Apr 19 to 20, 2025.',
+      'Built ReFocus.AI, a hackathon prototype for recovering focus.',
     kind: 'community' as const,
     href: 'https://devpost.com/software/refocus-ai',
     linkLabel: 'View project on Devpost',
@@ -345,18 +327,49 @@ export const credentials = [
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: regalia.caseStudy,
+    title: regalia.title,
+    tagline: regalia.summary,
+    context: 'Independent product',
+    period: regalia.status,
+    role: 'Product owner and engineer',
+    featured: false,
+    problem: regalia.problem,
+    constraints: [
+      'Students need attire in time for a specific ceremony.',
+      'A set of regalia is only useful to another graduate if it matches their requirements.',
+    ],
+    approach: [
+      'I took Regalia Pass On from the initial idea through launch. The marketplace brings together two groups whose needs overlap for a short time. One class has finished using its regalia just as another starts looking for it.',
+      'I used PostgreSQL with Supabase for the data layer and deployed the site on Netlify.',
+    ],
+    decisions: [
+      {
+        title: 'Use managed services for the first release',
+        choice: 'Supabase for PostgreSQL and Netlify for deployment.',
+        rationale: 'This kept database administration and deployment work small enough for me to focus on connecting students.',
+        tradeoff: 'A managed setup means working within each provider’s limits and checking two services when diagnosing a problem.',
+      },
+    ],
+    roadmap: 'Next, I would ask students how they check whether regalia fits their ceremony requirements and how they arrange a handoff. Their answers would guide whether to prioritize clearer matching or easier pickup coordination.',
+    outcomes: [{ value: 'Live', label: 'Marketplace launched' }],
+    stack: [
+      { group: 'Data', items: ['PostgreSQL', 'Supabase'] },
+      { group: 'Deployment', items: ['Netlify'] },
+    ],
+    links: regalia.links,
+  },
+  {
     slug: 'nl2sql-agent',
     title: 'NL2SQL AI Agent',
-    tagline: 'A reflective agent that turns plain English into verified SQL and catches its own mistakes.',
+    tagline: 'Enabled users to query relational databases in plain English using a self-correcting AI agent with schema retrieval, validation, and bounded retries.',
     context: 'Personal project',
     period: 'Summer 2025',
     role: 'Design, implementation, evaluation',
     featured: true,
     demo: 'nl2sql',
-    demoNote:
-      'This demo runs real SQL through a TypeScript query engine against an in-browser dataset. Results are computed live. Retrieval scores, model reasoning, and the repair sequence are curated demonstrations based on the project architecture and reported resume metrics; no language model runs in this page.',
     problem:
-      'Business stakeholders needed answers that lived in a relational database but could not write SQL, so every question became a ticket for an analyst. Turnaround averaged three days, and the backlog meant simple questions never got asked at all.',
+      'People who needed answers from a relational database had to wait three days for a query. I wanted them to be able to ask questions in plain English.',
     constraints: [
       'Answers had to be trustworthy because a confidently wrong number is worse than no answer.',
       'The schema was large enough that pasting it into every prompt was neither affordable nor accurate.',
@@ -366,8 +379,8 @@ export const caseStudies: CaseStudy[] = [
     approach: [
       'Schema metadata is chunked per table and embedded into ChromaDB, so each question retrieves only the handful of tables it actually needs instead of the entire catalog. This keeps the prompt small and cuts the model\'s opportunity to invent columns.',
       'Generation runs inside a LangGraph state machine rather than a single call. The graph generates SQL, validates it against the retrieved schema, executes it, and inspects the result. Any failure routes back to a repair node with the error message attached as context.',
-      'The repair loop is bounded at three attempts. Each retry sees the previous SQL and the exact database error, which is usually enough to fix a bad column reference or a broken join on the second pass.',
-      'Quality was measured rather than assumed. RAGAS evaluation over a labelled question set produced 0.71 retrieval precision and confirmed a 60% drop in hallucinated fields after the schema-retrieval and prompting changes.',
+      'After the initial query, the agent can retry up to three times. Each retry uses the previous SQL and the database error to correct problems such as invalid column references.',
+      'I evaluated the agent with RAGAS and tuned the prompts. Retrieval precision reached 0.71 and hallucinations fell by 60%.',
     ],
     diagram: {
       cols: 5,
@@ -400,7 +413,7 @@ export const caseStudies: CaseStudy[] = [
         rationale:
           'A full schema dump inflated token cost and gave the model far more surface area to hallucinate against. Narrow context measurably improved correctness.',
         tradeoff:
-          'Retrieval can miss a table that a question genuinely needs, which turns a hallucination problem into a recall problem. Measuring retrieval precision separately is what made this tractable.',
+          'A small set of tables can omit one needed for a join. Precision measures the relevance of returned results. It cannot tell us whether every required table was found.',
       },
       {
         title: 'A state graph rather than a single prompt',
@@ -414,7 +427,7 @@ export const caseStudies: CaseStudy[] = [
         title: 'Cap the retry loop at three',
         choice: 'Bounded retries with the error message carried into each attempt.',
         rationale:
-          'Nearly all recoverable failures resolved by the second attempt. An unbounded loop mostly burns tokens on questions that were never answerable.',
+          'A retry can fix a malformed query. Repeated retries also increase latency and model costs, especially when the schema lacks the requested data.',
         tradeoff:
           'Genuinely hard questions fail rather than eventually succeeding, so the agent has to say so honestly instead of guessing.',
       },
@@ -422,16 +435,16 @@ export const caseStudies: CaseStudy[] = [
         title: 'Evaluate with RAGAS before tuning prompts',
         choice: 'Measure retrieval precision and hallucination rate on a labelled set.',
         rationale:
-          'Without a baseline, prompt changes are guesswork. Numbers made it clear that retrieval, not phrasing, was the dominant error source.',
+          'Tracking both measures helps separate irrelevant schema results from errors in the generated query.',
         tradeoff:
           'Building and labelling the evaluation set took real time up front before any accuracy gain appeared.',
       },
     ],
     outcomes: [
-      { value: '3 days to <1hr', label: 'Query resolution time' },
+      { value: '3 days to under 1 hour', label: 'Query turnaround' },
       { value: '0.71', label: 'Retrieval precision', detail: 'RAGAS evaluation' },
       { value: '60%', label: 'Fewer hallucinations' },
-      { value: '3', label: 'Bounded repair attempts' },
+      { value: '3', label: 'Maximum retries' },
     ],
     stack: [
       { group: 'Agent', items: ['LangGraph', 'LangChain', 'HuggingFace', 'RAG'] },
@@ -442,37 +455,31 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'content-protection',
     title: 'Real-Time Content Protection',
-    tagline: 'Per-article, per-user encryption with revocation that lands in under a second.',
+    tagline: 'Built a service that helps publishers control how readers and AI agents access digital content.',
     context: 'NewsGenie, Inc.',
-    period: 'Feb 2026 to Present',
-    role: 'Software Engineer - AI',
+    period: 'February 2026 – Present',
+    role: 'Software Engineer',
     featured: true,
     demo: 'revocation',
-    demoNote:
-      'Abstracted representation. This demo illustrates the access-control and key-revocation model only. It contains no proprietary code, customer data, or production configuration.',
     problem:
-      'Publishers were losing content to scrapers and unauthorized bots that consumed articles at machine speed. Blocking by IP or user agent was trivially evaded, and once content had been served in the clear it was already gone.',
+      'Publishers need to decide who can read their work as both human readers and AI agents request content.',
     constraints: [
-      'Revocation had to take effect in under a second, across independently deployed services.',
-      'Legitimate readers could not be made to feel any of the protection machinery.',
-      'Access decisions were per-user and per-article, not per-site, so caching a single answer was not viable.',
-      'Key material could never sit in application memory or logs.',
+      'Distinguish authorized access from automated requests that should be blocked.',
+      'Keep access checks fast for readers.',
     ],
     approach: [
-      'Content is encrypted with a per-article data key, and that data key is itself wrapped by a customer master key held in AWS KMS. The application never handles the master key, so revoking access is a matter of refusing to unwrap rather than re-encrypting the article.',
-      'Authorization state lives in Redis so that every service reads the same answer within milliseconds of it changing. A revocation writes once and is observed globally on the next request, which is what makes sub-second propagation possible across service boundaries.',
-      'A classifier scores each request against seven distinct bot categories. Because the check sits in front of key unwrapping rather than inside the article renderer, a bot is stopped before any plaintext is produced.',
-      'Separately, an agentic content pipeline built on LangChain orchestrates multiple models behind automated review gates, removing over a thousand hours of manual editorial work a year.',
+      'I built a service that applies access controls to requests for publisher content. In a test with 100 bots, the service blocked 96 in under a second.',
+      'The diagram and trade-offs below describe an illustrative model. In the browser demo, revoking a grant prevents the next request from unwrapping a key. A reader who still has permission can continue reading.',
     ],
     diagram: {
       cols: 5,
       rows: 3,
-      caption: 'The bot check sits in front of key unwrapping, so refused requests never see plaintext.',
+      caption: 'In this model, the bot check sits in front of key unwrapping, so refused requests never see plaintext.',
       nodes: [
         { id: 'reader', label: 'Reader', sublabel: 'browser', col: 0, row: 0, kind: 'client' },
         { id: 'bot', label: 'Bot client', sublabel: 'scraper', col: 0, row: 2, kind: 'client' },
         { id: 'api', label: 'FastAPI', sublabel: 'access gateway', col: 1, row: 1, kind: 'gateway' },
-        { id: 'clf', label: 'Classifier', sublabel: '7 bot categories', col: 2, row: 2, kind: 'model' },
+        { id: 'clf', label: 'Classifier', sublabel: 'request check', col: 2, row: 2, kind: 'model' },
         { id: 'redis', label: 'Redis', sublabel: 'grant state', col: 2, row: 0, kind: 'store' },
         { id: 'kms', label: 'AWS KMS', sublabel: 'key unwrap', col: 3, row: 1, kind: 'security' },
         { id: 'mongo', label: 'MongoDB', sublabel: 'ciphertext', col: 4, row: 1, kind: 'store' },
@@ -500,7 +507,7 @@ export const caseStudies: CaseStudy[] = [
         title: 'Redis as the authorization source of truth',
         choice: 'Centralized grant state read by every service.',
         rationale:
-          'Sub-second revocation across service boundaries is only achievable if no service is holding a stale local copy of the decision.',
+          'Reading a shared grant reduces the risk that a service acts on a stale local decision.',
         tradeoff:
           'Introduces a shared runtime dependency on the request path; it needs its own redundancy story or it becomes the outage.',
       },
@@ -514,45 +521,75 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     outcomes: [
-      { value: 'Sub-second', label: 'Revocation propagation' },
-      { value: '7', label: 'Bot categories blocked' },
-      { value: '1,000+', label: 'Hours automated yearly', detail: 'Agentic editorial pipeline' },
+      { value: '96 of 100', label: 'Test bots blocked in under 1 second' },
     ],
     stack: [
-      { group: 'Services', items: ['FastAPI', 'React'] },
-      { group: 'Data', items: ['MongoDB', 'Redis'] },
-      { group: 'Security', items: ['AWS KMS', 'Envelope encryption', 'RBAC'] },
-      { group: 'AI', items: ['LangChain', 'Multi-LLM orchestration'] },
+      { group: 'Illustrative model', items: ['FastAPI', 'MongoDB', 'Redis', 'AWS KMS'] },
     ],
+  },
+  {
+    slug: 'legal-risk-detection',
+    title: 'AI-Powered Legal Risk Detection',
+    tagline: 'Helped publishers check for risky language before publication across six countries.',
+    context: 'NewsGenie, Inc.',
+    period: 'February 2026 – Present',
+    role: 'Software Engineer',
+    featured: false,
+    problem: 'Editors needed to spot potentially risky wording while they could still revise an article.',
+    constraints: [],
+    approach: [
+      'I built an AI tool that flags individual phrases and suggests safer wording. Editors can see the passage that needs attention alongside a suggested revision before publishing.',
+    ],
+    decisions: [],
+    outcomes: [{ value: '6', label: 'Countries covered by pre-publication checks' }],
+    stack: [],
+  },
+  {
+    slug: 'ai-course-generation',
+    title: 'Automated AI Course Generation',
+    tagline: 'Automated the creation of 34 courses on AI adoption using Claude and ElevenLabs.',
+    context: 'NewsGenie, Inc.',
+    period: 'February 2026 – Present',
+    role: 'Software Engineer',
+    featured: false,
+    problem: 'Creating a full series of AI-adoption courses by hand took substantial staff time.',
+    constraints: [],
+    approach: [
+      'I automated course generation with Claude Opus 4.5, Claude Sonnet 4.6, and ElevenLabs. The workflow generated 34 courses and saved more than 1,000 hours of work annually.',
+    ],
+    decisions: [],
+    outcomes: [
+      { value: '1,000+', label: 'Hours saved annually' },
+      { value: '34', label: 'AI-adoption courses generated' },
+    ],
+    stack: [{ group: 'Generation', items: ['Claude', 'ElevenLabs'] }],
   },
   {
     slug: 'lambdalens',
     title: 'LambdaLens',
-    tagline: 'Serverless video analysis that scaled out to concurrent streams and halved its own cloud bill.',
+    tagline: 'Built a serverless video analysis pipeline to process concurrent video streams while reducing infrastructure costs.',
     context: 'Personal project',
     period: 'Fall 2024',
     role: 'Architecture, implementation, cost tuning',
     featured: true,
     demo: 'lambdalens',
-    demoNote:
-      'Simulation. The topology follows the project architecture documented in the resume. Frames, logs, and timing values are illustrative. The relative cost comparison is calibrated only to the reported 50% reduction.',
     problem:
-      'Analyzing video for faces and key scenes on a persistent GPU box meant paying for idle capacity between jobs, and a burst of uploads would queue behind whatever was already running.',
+      'The pipeline needed to analyze multiple video streams concurrently while keeping infrastructure costs down.',
     constraints: [
       'Load was bursty and unpredictable, so fixed capacity was either wasteful or too small.',
       'Cold starts had to stay within an acceptable latency budget despite a heavy vision container.',
       'Every stage needed to be observable enough to debug a single failed frame.',
     ],
     approach: [
-      'Uploads land in S3, which emits events into SQS. Lambda consumes that queue, so concurrency follows the actual arrival rate and there is no idle compute between bursts. A queue between storage and compute also means a spike is absorbed rather than dropped.',
+      'I used AWS Lambda to process multiple streams concurrently. The simulation illustrates how a queue can buffer incoming work when frames arrive faster than workers can process them.',
       'FFmpeg decodes video into frames and OpenCV handles preprocessing before a ResNet-34 model classifies each frame. Running inference inside the same function avoids a network hop per frame.',
-      'The container was the cost problem. Trimming layers, pruning build dependencies, and shrinking the image cut both cold-start time and per-invocation cost roughly in half.',
-      'Structured CloudWatch logs carry a correlation identifier through every stage, so a single frame can be traced end to end instead of guessing which invocation failed.',
+      'I optimized Docker builds, cutting cloud costs by 50%.',
+      'I standardized CloudWatch logs for monitoring. The simulation illustrates how a frame identifier can connect events across stages.',
     ],
     diagram: {
       cols: 5,
       rows: 3,
-      caption: 'The queue decouples arrival rate from processing rate, so bursts absorb instead of dropping.',
+      caption: 'Illustrative architecture. SQS buffers events from S3 while Lambda workers process frames.',
       nodes: [
         { id: 'up', label: 'Upload', sublabel: 'video', col: 0, row: 1, kind: 'client' },
         { id: 's3', label: 'S3', sublabel: 'object store', col: 1, row: 1, kind: 'store' },
@@ -575,9 +612,9 @@ export const caseStudies: CaseStudy[] = [
     decisions: [
       {
         title: 'Serverless instead of a persistent worker',
-        choice: 'S3 events into SQS into Lambda.',
+        choice: 'Run video analysis on AWS Lambda.',
         rationale:
-          'Workload arrived in bursts. Paying per invocation matched spend to actual usage and removed the idle cost entirely.',
+          'Paying per invocation lets compute spending follow demand between bursts.',
         tradeoff:
           'Accepted cold starts and hard execution limits, which constrained how large a single unit of work could be.',
       },
@@ -585,28 +622,27 @@ export const caseStudies: CaseStudy[] = [
         title: 'Optimize the image before optimizing the model',
         choice: 'Aggressive container slimming.',
         rationale:
-          'Profiling showed image pull and initialization dominated cost, not inference. The cheapest 50% came from the build, not the math.',
+          'Reducing the size of the deployment package can shorten initialization without changing the model.',
         tradeoff:
           'A leaner image is more brittle. Dependencies have to be pinned deliberately, and upgrades break more visibly.',
       },
       {
-        title: 'Correlation identifiers in structured logs',
-        choice: 'One traceable identifier threaded through every stage.',
+        title: 'Consistent monitoring across streams',
+        choice: 'Standardize CloudWatch logs.',
         rationale:
-          'With hundreds of concurrent invocations, unstructured logs make a single failure effectively unfindable.',
+          'With concurrent invocations, unstructured logs make a single failure effectively unfindable.',
         tradeoff:
           'More log volume and cost, plus the discipline of passing context through every function boundary.',
       },
     ],
     outcomes: [
       { value: '50%', label: 'Cloud cost reduction' },
-      { value: '90%+', label: 'Inference accuracy', detail: 'Unseen video data' },
-      { value: 'Real time', label: 'Concurrent stream processing' },
+      { value: '90%+', label: 'Accuracy on unseen video' },
     ],
     stack: [
       { group: 'Compute', items: ['AWS Lambda', 'Docker'] },
       { group: 'Vision', items: ['OpenCV', 'FFmpeg', 'ResNet-34'] },
-      { group: 'Data', items: ['S3', 'SQS', 'MongoDB'] },
+      { group: 'Data', items: ['MongoDB'] },
       { group: 'Observability', items: ['CloudWatch'] },
     ],
     links: [{ label: 'Source on GitHub', href: 'https://github.com/sky021/LambdaLens' }],
@@ -614,14 +650,12 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'particle-tracking',
     title: 'Soil Particle Tracking Pipeline',
-    tagline: 'Multi-object tracking that held identity across 3,500+ particles and cut a 40-hour cycle to 2.',
+    tagline: 'Built a serverless computer vision pipeline that helps civil engineers study soil behavior under vehicle loads.',
     context: 'Arizona State University',
-    period: 'Aug 2024 to Jul 2025',
+    period: 'August 2024 – July 2025',
     role: 'AI Engineer',
     featured: true,
     demo: 'tracking',
-    demoNote:
-      'Simulation. Particle motion is generated in the browser to demonstrate the tracking and re-identification behaviour, including an occlusion event. It is not real research footage.',
     problem:
       'Geotechnical researchers were measuring soil particle movement by hand, frame by frame. A single experimental cycle consumed around forty hours of manual annotation, which capped how many experiments could realistically be run.',
     constraints: [
@@ -632,8 +666,7 @@ export const caseStudies: CaseStudy[] = [
     approach: [
       'YOLOv8 handles detection and FairMOT supplies re-identification embeddings, so a particle that disappears behind another can be matched back to its original track when it reappears rather than being counted as a new object.',
       'The pipeline runs on AWS Lambda against S3, processing segments in parallel. Splitting the work by segment is what turned a forty-hour serial annotation cycle into a two-hour parallel one.',
-      'Docker and Terraform pin the environment and the infrastructure together, which eliminated the configuration drift that had made earlier runs difficult to reproduce and cut new-environment setup time by 90%.',
-      'CloudWatch instrumentation covers every stage, giving the 99.9% uptime figure something behind it and making failed segments visible immediately rather than at the end of a run.',
+      'Docker and Terraform pin the environment and the infrastructure together, which reduced the configuration drift that had made earlier runs difficult to reproduce and cut new-environment setup time by 90%.',
     ],
     diagram: {
       cols: 5,
@@ -669,7 +702,7 @@ export const caseStudies: CaseStudy[] = [
         title: 'Parallelize by video segment',
         choice: 'Independent Lambda invocations per segment.',
         rationale:
-          'Segments are largely independent, which makes the throughput win close to linear and is the bulk of the 95% time reduction.',
+          'Independent segments can run in parallel, reducing the time researchers wait for results.',
         tradeoff:
           'Tracks that span a segment boundary need stitching, which is extra logic and a source of subtle error.',
       },
@@ -677,16 +710,16 @@ export const caseStudies: CaseStudy[] = [
         title: 'Treat reproducibility as infrastructure',
         choice: 'Docker images plus Terraform-defined environments.',
         rationale:
-          'Research conclusions are only as good as the ability to re-run them. Pinning both code and infrastructure removed drift as a variable.',
+          'Research conclusions are only as good as the ability to re-run them. Pinning both code and infrastructure reduced configuration mismatches.',
         tradeoff:
           'Slower initial setup and a requirement that collaborators work through the toolchain rather than around it.',
       },
     ],
     outcomes: [
-      { value: '95%', label: 'Faster analysis', detail: '40hr to 2hr per cycle' },
-      { value: '0.82', label: 'mAP', detail: '3,500+ tracked entities' },
+      { value: '95%', label: 'Less analysis time', detail: '40hr to 2hr per cycle' },
+      { value: '3,500+', label: 'Soil particles tracked' },
+      { value: '0.82', label: 'mAP' },
       { value: '90%', label: 'Less setup time', detail: 'Docker + Terraform' },
-      { value: '99.9%', label: 'Uptime' },
     ],
     stack: [
       { group: 'Vision', items: ['YOLOv8', 'FairMOT', 'PyTorch', 'OpenCV'] },
@@ -696,23 +729,23 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'financial-middleware',
-    title: 'Financial Config Automation',
-    tagline: 'Middleware that took manual configuration changes out of a bank\'s release path.',
-    context: 'LTIMindtree · CITI Bank',
-    period: 'Jan 2023 to Nov 2023',
+    title: 'Financial Systems Automation',
+    tagline: 'Automated configuration management and improved financial system performance, security, and traceability.',
+    context: 'LTIMindtree · Citi',
+    period: 'January 2023 – November 2023',
     role: 'Software Engineer',
     featured: false,
     problem:
-      'Configuration changes across financial environments were applied by hand. That is slow, and in a regulated system it is also a compliance liability because there is no reliable record of who changed what.',
+      'Manual configuration changes took time across financial systems. Automating them also required clear controls over who could make a change and how it could be traced.',
     constraints: [
-      'Every change needed an attributable audit trail.',
+      'Changes needed to be traceable.',
       'Access had to be role-scoped, not shared.',
       'Nothing could ship without passing quality gates.',
     ],
     approach: [
       'A Node.js middleware layer with an Angular front end replaced manual configuration steps with reviewed, repeatable operations, so the same change could be promoted across environments without hand-editing.',
-      'Security was built into the layer rather than bolted on: single sign-on for identity, role-based access control for authorization, and full audit logging so every mutation is attributable after the fact.',
-      'Throughput came from the data layer. Oracle PL/SQL tuning, REST integration, and parallel execution together moved processing 35% faster.',
+      'I integrated single sign-on, role-based access control, and audit logging so access to sensitive financial data was controlled and traceable.',
+      'I improved financial data processing speed by 35% by optimizing Oracle PL/SQL and integrating REST APIs.',
       'A Jenkins pipeline with Docker, Kubernetes, and SonarQube enforced code review and static analysis as a merge requirement rather than a convention.',
     ],
     diagram: {
@@ -738,7 +771,7 @@ export const caseStudies: CaseStudy[] = [
     decisions: [
       {
         title: 'Audit logging as a first-class feature',
-        choice: 'Every mutation recorded with actor and payload.',
+        choice: 'Use audit logs to trace configuration changes to the responsible user.',
         rationale:
           'In a financial system, being unable to answer who changed a value is itself the defect.',
         tradeoff: 'Additional write volume and storage on every operation.',
@@ -754,7 +787,6 @@ export const caseStudies: CaseStudy[] = [
     outcomes: [
       { value: '35%', label: 'Faster data processing' },
       { value: 'SSO + RBAC', label: 'Access hardening' },
-      { value: 'Full', label: 'Audit coverage' },
     ],
     stack: [
       { group: 'Application', items: ['Node.js', 'Angular'] },
@@ -765,10 +797,10 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'master-data-pipeline',
     title: 'Enterprise Master Data Pipeline',
-    tagline: 'Ten million fragmented customer records reduced to 2.5 million trustworthy ones.',
+    tagline: 'Consolidated 10M fragmented customer records into 2.5M unique customer profiles.',
     context: 'LTIMindtree · Avery Dennison',
-    period: 'Aug 2021 to Dec 2022',
-    role: 'Software Engineer - Data',
+    period: 'August 2021 – December 2022',
+    role: 'Software Engineer',
     featured: false,
     problem:
       'Customer data lived in regional systems that disagreed with each other. The same customer existed several times over under different spellings, which made unified CRM reporting and any downstream analytics unreliable.',
@@ -779,7 +811,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     approach: [
       'An Informatica ETL pipeline consolidates ten million records from the regional systems into a single master flow, normalizing formats before any matching is attempted.',
-      'Deduplication and automated validation testing run inside the pipeline, which moved governance metrics four-fold. The improvement came from measuring quality continuously rather than auditing it periodically.',
+      'Deduplication and automated validation testing run inside the pipeline, which moved data-quality metrics four-fold. The improvement came from measuring quality continuously rather than auditing it periodically.',
       'Python, Oracle PL/SQL, and REST enrichment lifted legacy pipeline efficiency by 30%, largely by replacing row-at-a-time work with set-based operations.',
       'The result is 2.5 million golden records published to downstream Oracle CRM/CX systems as the authoritative customer view for AI-driven analytics.',
     ],
@@ -816,14 +848,14 @@ export const caseStudies: CaseStudy[] = [
         title: 'Validation inside the pipeline',
         choice: 'Automated quality tests on every run.',
         rationale:
-          'Continuous measurement is what produced the four-fold governance improvement; periodic audits only find problems long after they land.',
+          'Continuous measurement is what produced the four-fold data-quality improvement; periodic audits only find problems long after they land.',
         tradeoff: 'Longer runtimes and a test suite that must evolve with the data.',
       },
     ],
     outcomes: [
       { value: '10M', label: 'Records consolidated' },
-      { value: '2.5M', label: 'Golden records delivered' },
-      { value: '4x', label: 'Governance metric gain' },
+      { value: '2.5M', label: 'Unique customer profiles' },
+      { value: '4x', label: 'Data-quality improvement' },
       { value: '30%', label: 'Pipeline efficiency gain' },
     ],
     stack: [
@@ -833,7 +865,12 @@ export const caseStudies: CaseStudy[] = [
   },
 ]
 
-export const featuredCaseStudies = caseStudies.filter((study) => study.featured)
+// Products already link to their case studies above the engineering grid.
+export const engineeringStudies = caseStudies.filter(
+  (study) => !currentProjects.some((project) => project.caseStudy === study.slug)
+)
+
+export const featuredCaseStudies = engineeringStudies.filter((study) => study.featured)
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return caseStudies.find((study) => study.slug === slug)

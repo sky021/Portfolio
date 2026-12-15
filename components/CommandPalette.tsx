@@ -33,6 +33,7 @@ export default function CommandPalette() {
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
 
   const close = useCallback(() => {
@@ -125,31 +126,26 @@ export default function CommandPalette() {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
-        setOpen((value) => !value)
-        return
+        if (open) close()
+        else setOpen(true)
       }
-      if (event.key === 'Escape') close()
     }
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [close])
+  }, [close, open])
 
   useEffect(() => {
-    if (open) {
-      // Defer so the input exists before focusing.
-      const frame = requestAnimationFrame(() => inputRef.current?.focus())
-      document.body.style.overflow = 'hidden'
-      return () => {
-        cancelAnimationFrame(frame)
-        document.body.style.overflow = ''
-      }
-    }
+    const dialog = dialogRef.current
+    if (!open || !dialog) return
+    dialog.showModal()
+    inputRef.current?.focus()
+    return () => dialog.close()
   }, [open])
 
   useEffect(() => {
-    setActiveIndex(0)
-  }, [query])
+    listRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' })
+  }, [activeIndex, query, open])
 
   const runCommand = useCallback(
     (command: Command) => {
@@ -162,7 +158,7 @@ export default function CommandPalette() {
   const onListKeyDown = (event: React.KeyboardEvent) => {
     if (event.key === 'ArrowDown') {
       event.preventDefault()
-      setActiveIndex((index) => Math.min(index + 1, filtered.length - 1))
+      setActiveIndex((index) => Math.max(0, Math.min(index + 1, filtered.length - 1)))
     } else if (event.key === 'ArrowUp') {
       event.preventDefault()
       setActiveIndex((index) => Math.max(index - 1, 0))
@@ -180,97 +176,102 @@ export default function CommandPalette() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="hidden items-center gap-2 rounded-lg border border-ink-200 px-2.5 py-1.5 text-[12px] text-ink-500 transition-colors hover:border-ink-300 hover:text-ink-700 dark:border-ink-800 dark:hover:border-ink-700 dark:hover:text-ink-300 sm:inline-flex"
-        aria-label="Open command palette"
+        className="hidden items-center gap-2 rounded-lg border border-ink-200 px-2.5 py-1.5 text-[12px] text-ink-500 dark:text-ink-400 transition-colors hover:border-ink-300 hover:text-ink-700 dark:border-ink-800 dark:hover:border-ink-700 dark:hover:text-ink-300 sm:inline-flex"
+        aria-keyshortcuts="Control+k Meta+k"
       >
         <SearchIcon className="h-3.5 w-3.5" />
         <span>Search</span>
-        <kbd className="ml-1 rounded border border-ink-200 px-1 font-mono text-[10px] dark:border-ink-700">
+        <kbd className="ml-1 hidden lg:inline rounded border border-ink-200 px-1 font-mono text-[10px] dark:border-ink-700">
           ⌘K
         </kbd>
       </button>
 
-      {open && (
-        <div
-          className="fixed inset-0 z-[60] flex items-start justify-center p-4 pt-[12vh]"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Command palette"
-        >
-          <button
-            type="button"
-            aria-label="Close command palette"
-            onClick={close}
-            className="absolute inset-0 cursor-default bg-ink-950/50 backdrop-blur-sm"
-          />
-
-          <div className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-2xl dark:border-ink-800 dark:bg-ink-900">
-            <div className="flex items-center gap-2.5 border-b border-ink-200 px-4 dark:border-ink-800">
-              <SearchIcon className="h-4 w-4 shrink-0 text-ink-400" />
-              <input
-                ref={inputRef}
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                onKeyDown={onListKeyDown}
-                placeholder="Search case studies, sections, links…"
-                className="w-full bg-transparent py-3.5 text-[15px] text-ink-900 placeholder:text-ink-400 focus:outline-none dark:text-ink-100"
-                aria-label="Search commands"
-              />
-              <button
-                type="button"
-                onClick={close}
-                className="shrink-0 rounded p-1 text-ink-400 hover:text-ink-700 dark:hover:text-ink-200"
-                aria-label="Close"
-              >
-                <CloseIcon className="h-4 w-4" />
-              </button>
-            </div>
-
-            <ul ref={listRef} className="scrollbar-slim max-h-80 overflow-y-auto p-2">
-              {filtered.length === 0 && (
-                <li className="px-3 py-6 text-center text-sm text-ink-500 dark:text-ink-400">
-                  Nothing matches that.
-                </li>
-              )}
-              {filtered.map((command, index) => {
-                const showGroup = command.group !== lastGroup
-                lastGroup = command.group
-                const Icon = command.icon
-
-                return (
-                  <li key={command.id}>
-                    {showGroup && (
-                      <p className="label-mono px-2 pb-1 pt-3 first:pt-1">{command.group}</p>
-                    )}
-                    <button
-                      type="button"
-                      onMouseEnter={() => setActiveIndex(index)}
-                      onClick={() => runCommand(command)}
-                      className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[14px] transition-colors ${
-                        index === activeIndex
-                          ? 'bg-accent-500/10 text-ink-900 dark:text-ink-50'
-                          : 'text-ink-600 dark:text-ink-300'
-                      }`}
-                    >
-                      <Icon className="h-4 w-4 shrink-0 text-ink-400" />
-                      <span className="flex-1 truncate">{command.label}</span>
-                      {command.hint && (
-                        <span className="truncate font-mono text-[11px] text-ink-400 dark:text-ink-500">
-                          {command.hint}
-                        </span>
-                      )}
-                    </button>
-                  </li>
-                )
-              })}
-            </ul>
-
-            <p className="border-t border-ink-200 px-4 py-2 font-mono text-[10px] text-ink-400 dark:border-ink-800 dark:text-ink-500">
-              ↑↓ to navigate · ↵ to select · esc to close
-            </p>
+      <dialog
+        ref={dialogRef}
+        onCancel={close}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) close()
+        }}
+        aria-label="Command palette"
+        className="fixed inset-x-0 top-[12dvh] mx-auto my-0 w-[calc(100%-2rem)] max-w-lg bg-transparent p-0 backdrop:bg-ink-950/50 backdrop:backdrop-blur-sm"
+      >
+        <div className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-2xl dark:border-ink-800 dark:bg-ink-900">
+          <div className="flex items-center gap-2.5 border-b border-ink-200 px-4 dark:border-ink-800">
+            <SearchIcon className="h-4 w-4 shrink-0 text-ink-400" />
+            <input
+              ref={inputRef}
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value)
+                setActiveIndex(0)
+              }}
+              role="combobox"
+              aria-expanded={open}
+              aria-controls="command-options"
+              aria-activedescendant={open ? filtered[activeIndex]?.id : undefined}
+              onKeyDown={onListKeyDown}
+              placeholder="Search case studies, sections, links…"
+              className="w-full bg-transparent py-3.5 text-[15px] text-ink-900 placeholder:text-ink-400 focus:outline-none dark:text-ink-100"
+              aria-label="Search commands"
+            />
+            <button
+              type="button"
+              onClick={close}
+              className="shrink-0 rounded p-1 text-ink-400 hover:text-ink-700 dark:hover:text-ink-200"
+              aria-label="Close"
+            >
+              <CloseIcon className="h-4 w-4" />
+            </button>
           </div>
+
+          <ul ref={listRef} id="command-options" role="listbox" aria-label="Commands" className="scrollbar-slim max-h-[min(20rem,60dvh)] overflow-y-auto p-2">
+            {filtered.length === 0 && (
+              <li role="option" aria-selected={false} aria-disabled="true" className="px-3 py-6 text-center text-sm text-ink-500 dark:text-ink-400">
+                Nothing matches that.
+              </li>
+            )}
+            {open && filtered.map((command, index) => {
+              const showGroup = command.group !== lastGroup
+              lastGroup = command.group
+              const Icon = command.icon
+
+              return (
+                <li key={command.id} role="presentation">
+                  {showGroup && (
+                    <p aria-hidden="true" className="label-mono px-2 pb-1 pt-3 first:pt-1">{command.group}</p>
+                  )}
+                  <button
+                    type="button"
+                    id={command.id}
+                    role="option"
+                    aria-selected={index === activeIndex}
+                    tabIndex={-1}
+                    onMouseMove={() => setActiveIndex(index)}
+                    onClick={() => runCommand(command)}
+                    className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[14px] transition-colors ${
+                      index === activeIndex
+                        ? 'bg-accent-500/10 text-ink-900 dark:text-ink-50'
+                        : 'text-ink-600 dark:text-ink-300'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4 shrink-0 text-ink-400" />
+                    <span className="flex-1 truncate">{command.label}</span>
+                    {command.hint && (
+                      <span className="hidden sm:inline truncate font-mono text-[11px] text-ink-500 dark:text-ink-400">
+                        {command.hint}
+                      </span>
+                    )}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+
+          <p className="border-t border-ink-200 px-4 py-2 font-mono text-[10px] text-ink-500 dark:border-ink-800 dark:text-ink-400">
+            ↑↓ to navigate · ↵ to select · esc to close
+          </p>
         </div>
-      )}
+      </dialog>
     </>
   )
 }

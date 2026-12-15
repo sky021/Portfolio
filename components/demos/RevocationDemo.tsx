@@ -61,7 +61,7 @@ function Pill({
           ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
           : state === 'blocked'
             ? 'border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300'
-            : 'border-ink-200 text-ink-400 dark:border-ink-800 dark:text-ink-500'
+            : 'border-ink-200 text-ink-500 dark:border-ink-800 dark:text-ink-400'
       }`}
     >
       {state === 'ok' && <CheckIcon className="h-2.5 w-2.5" />}
@@ -99,7 +99,7 @@ function ActorPane({
         </span>
         <span
           className={`inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider ${
-            granted ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
+            granted ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'
           }`}
         >
           {granted ? <UnlockIcon className="h-3 w-3" /> : <LockIcon className="h-3 w-3" />}
@@ -117,13 +117,16 @@ function ActorPane({
       </div>
 
       <div
+        tabIndex={0}
+        role="region"
+        aria-label={isBot ? 'Bot response' : 'Reader response'}
         className={`scrollbar-slim h-44 overflow-y-auto rounded-md p-3 text-[12.5px] leading-relaxed ${
           read?.ok
             ? 'bg-ink-50 text-ink-700 dark:bg-ink-950/60 dark:text-ink-300'
             : 'bg-ink-950 font-mono text-[10.5px] leading-relaxed text-rose-300/80'
         }`}
       >
-        {read === null && <p className="text-ink-500">Awaiting first request…</p>}
+        {read === null && <p className="text-ink-300">Awaiting first request…</p>}
         {read?.ok && (
           <>
             <p className="mb-2 font-semibold text-ink-900 dark:text-ink-100">{ARTICLE_TITLE}</p>
@@ -133,7 +136,7 @@ function ActorPane({
         {read && !read.ok && <p className="break-all">{read.text}</p>}
       </div>
 
-      <p className="mt-2 font-mono text-[10px] text-ink-500 dark:text-ink-500">
+      <p className="mt-2 font-mono text-[10px] text-ink-500 dark:text-ink-400">
         {read === null
           ? 'idle'
           : read.ok
@@ -300,7 +303,7 @@ export default function RevocationDemo() {
           <div className="flex flex-wrap items-center gap-2">
             <span className="chip">AES-256-GCM</span>
             <span className="chip">Envelope encryption</span>
-            <span className="chip">7 bot categories</span>
+            <span className="chip">Simulated bot requests</span>
             <span className="chip">Per-user, per-article grants</span>
           </div>
         }
@@ -335,9 +338,8 @@ export default function RevocationDemo() {
                 {propagationMs === null ? 'N/A' : `${Math.round(propagationMs)} ms`}
               </p>
               <p className="mt-1 text-[11px] leading-relaxed text-ink-500 dark:text-ink-400">
-                This local value measures the revoke click to the first refused bot poll. It does
-                not measure the production service. The sub-second production result is reported
-                separately in the resume.
+                This local value measures the revoke click to the first refused bot poll.
+                The separate service test blocked 96 of 100 test bots in under a second.
               </p>
             </div>
 
@@ -372,7 +374,7 @@ export default function RevocationDemo() {
               <div className="mt-1.5 flex justify-between text-[12px]">
                 <span className="text-ink-500 dark:text-ink-400">Ciphertext size</span>
                 <span className="font-mono tabular-nums text-ink-800 dark:text-ink-200">
-                  {bundleRef.current ? `${bundleRef.current.ciphertextB64.length} B` : 'N/A'}
+                  {bundleRef.current ? `${bundleRef.current.ciphertext.byteLength} B` : 'N/A'}
                 </span>
               </div>
             </div>

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { roles } from '@/content/work'
+import { getCaseStudy, roles } from '@/content/work'
 import { ArrowUpRightIcon } from '@/components/icons'
 import Reveal from '@/components/Reveal'
 
@@ -8,9 +8,9 @@ export default function Experience() {
     <section id="experience" className="border-t border-ink-200 py-20 dark:border-ink-800 sm:py-28">
       <div className="container-page">
         <div className="max-w-2xl">
-          <p className="label-mono">Experience</p>
+          <p className="label-mono">Career timeline</p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink-900 text-balance dark:text-ink-50 sm:text-4xl">
-            Four engineering roles, from enterprise data to production AI
+            Professional Experience
           </h2>
         </div>
 
@@ -30,7 +30,7 @@ export default function Experience() {
                           current
                         </span>
                       )}
-                      <p className="mt-2 text-[12px] text-ink-500 dark:text-ink-500">
+                      <p className="mt-2 text-[12px] text-ink-500 dark:text-ink-400">
                         {role.location}
                       </p>
                     </div>
@@ -42,7 +42,7 @@ export default function Experience() {
                       <p className="mt-0.5 text-[15px] font-medium text-accent-700 dark:text-accent-300">
                         {role.company}
                         {role.client && (
-                          <span className="text-ink-500 dark:text-ink-400"> · Client: {role.client}</span>
+                          <span className="text-ink-500 dark:text-ink-400"> — {role.client}</span>
                         )}
                       </p>
 
@@ -70,15 +70,23 @@ export default function Experience() {
                         ))}
                       </div>
 
-                      {role.caseStudy && (
-                        <Link
-                          href={`/work/${role.caseStudy}`}
-                          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-700 hover:text-accent-600 dark:text-accent-300"
-                        >
-                          Read the case study
-                          <ArrowUpRightIcon className="h-3.5 w-3.5" />
-                        </Link>
-                      )}
+                      <ul aria-label="Related case studies" className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                        {role.caseStudies.map((slug) => {
+                          const study = getCaseStudy(slug)
+                          if (!study) return null
+                          return (
+                            <li key={slug}>
+                              <Link
+                                href={`/work/${slug}`}
+                                className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-700 hover:underline dark:text-accent-300"
+                              >
+                                {study.title}
+                                <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0" />
+                              </Link>
+                            </li>
+                          )
+                        })}
+                      </ul>
                     </div>
                   </div>
                 </div>

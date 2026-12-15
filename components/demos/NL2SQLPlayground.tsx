@@ -47,7 +47,7 @@ function ResultTable({ result }: { result: QueryResult }) {
 
   return (
     <div>
-      <div className="scrollbar-slim max-h-72 overflow-auto rounded-lg border border-ink-200 dark:border-ink-800">
+      <div tabIndex={0} role="region" aria-label="Query results" className="scrollbar-slim max-h-72 overflow-auto rounded-lg border border-ink-200 dark:border-ink-800">
         <table className="w-full border-collapse text-left text-[13px]">
           <thead className="sticky top-0 bg-ink-50 dark:bg-ink-900">
             <tr>
@@ -74,7 +74,7 @@ function ResultTable({ result }: { result: QueryResult }) {
                       typeof value === 'number'
                         ? 'font-mono tabular-nums text-ink-800 dark:text-ink-200'
                         : value === null
-                          ? 'font-mono text-ink-400 dark:text-ink-600'
+                          ? 'font-mono text-ink-500 dark:text-ink-400'
                           : 'text-ink-700 dark:text-ink-300'
                     }`}
                   >
@@ -132,7 +132,7 @@ function StageRail({ phase }: { phase: Phase }) {
                     ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                     : active
                       ? 'border-accent-500/60 bg-accent-500/10 text-accent-700 dark:text-accent-300'
-                      : 'border-ink-200 text-ink-400 dark:border-ink-800 dark:text-ink-500'
+                      : 'border-ink-200 text-ink-500 dark:border-ink-800 dark:text-ink-400'
               }`}
             >
               {isError ? (
@@ -318,7 +318,7 @@ export default function NL2SQLPlayground() {
     <div ref={containerRef}>
       <DemoFrame
         title="NL2SQL Agent Playground"
-        subtitle="Ask in English, watch the agent retrieve schema, generate SQL, validate it, and repair itself when it gets a column wrong."
+        subtitle="Choose a sample question to replay the agent steps and run SQL locally."
         kind="live"
         note="The SQL is executed by a TypeScript query engine against a five-table in-browser dataset. Results, row counts, timings, and errors are computed live. The retrieval scores, model reasoning, and repair sequence are curated demonstrations based on the project architecture and reported resume metrics; no language model runs in this page."
         controls={
@@ -343,12 +343,12 @@ export default function NL2SQLPlayground() {
             <div className="flex flex-wrap gap-2">
               <span className="chip">0.71 retrieval precision</span>
               <span className="chip">60% fewer hallucinations</span>
-              <span className="chip">3 bounded repair attempts</span>
+              <span className="chip">Up to 3 retries</span>
             </div>
             <button
               type="button"
               onClick={() => setSandboxOpen((open) => !open)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-700 hover:text-accent-600 dark:text-accent-300"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-700 hover:text-accent-800 dark:hover:text-accent-200 dark:text-accent-300"
             >
               <TerminalIcon className="h-3.5 w-3.5" />
               {sandboxOpen ? 'Hide SQL sandbox' : 'Write your own SQL'}
@@ -376,7 +376,7 @@ export default function NL2SQLPlayground() {
                     >
                       {scenario.question}
                       {scenario.attempts.length > 1 && (
-                        <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                        <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-amber-700 dark:text-amber-400">
                           triggers repair loop
                         </span>
                       )}
@@ -398,7 +398,7 @@ export default function NL2SQLPlayground() {
                       className={`flex items-center justify-between gap-2 rounded-md px-2 py-1.5 font-mono text-[11px] transition-colors ${
                         isSelected
                           ? 'bg-accent-500/10 text-accent-700 dark:text-accent-300'
-                          : 'text-ink-500 dark:text-ink-500'
+                          : 'text-ink-500 dark:text-ink-400'
                       }`}
                     >
                       <span className="inline-flex items-center gap-1.5 truncate">
@@ -414,7 +414,7 @@ export default function NL2SQLPlayground() {
                   )
                 })}
               </ul>
-              <p className="mt-2.5 text-[11px] leading-relaxed text-ink-500 dark:text-ink-500">
+              <p className="mt-2.5 text-[11px] leading-relaxed text-ink-500 dark:text-ink-400">
                 {datasetSummary.tableCount} tables ·{' '}
                 {datasetSummary.rowCount.toLocaleString('en-US')} rows in browser memory
               </p>
@@ -454,10 +454,10 @@ export default function NL2SQLPlayground() {
                   <span
                     className={`inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider ${
                       attempt.status === 'failed'
-                        ? 'text-rose-600 dark:text-rose-400'
+                        ? 'text-rose-700 dark:text-rose-400'
                         : attempt.status === 'ok'
-                          ? 'text-emerald-600 dark:text-emerald-400'
-                          : 'text-accent-600 dark:text-accent-400'
+                          ? 'text-emerald-700 dark:text-emerald-400'
+                          : 'text-accent-700 dark:text-accent-400'
                     }`}
                   >
                     {attempt.status === 'failed' && <AlertIcon className="h-3 w-3" />}

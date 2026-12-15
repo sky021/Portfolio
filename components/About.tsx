@@ -2,24 +2,24 @@ import Reveal from '@/components/Reveal'
 
 const principles = [
   {
-    title: 'Start with the customer problem',
+    title: 'Start with the problem',
     detail:
       'I work backward from who needs the product, what is failing today, and what a useful outcome looks like.',
   },
   {
-    title: 'Design for the failure case',
+    title: 'Build for reliability',
     detail:
       'Bounded retries, re-identification after occlusion, and refusing to decrypt before classifying all address what happens when something goes wrong.',
   },
   {
-    title: 'Make quality continuous',
+    title: 'Measure what matters',
     detail:
       'RAGAS evaluation on the agent, validation inside the ETL pipeline, SonarQube in the merge path. Standards that run automatically are the ones that hold.',
   },
   {
-    title: 'Reproducibility is infrastructure',
+    title: 'Take ownership beyond the code',
     detail:
-      'Docker and Terraform removed config drift from a research pipeline whose conclusions depended on being re-runnable.',
+      'I took Regalia Pass On from the initial idea through deployment. The next question is how well it works for students.',
   },
 ]
 
@@ -29,29 +29,34 @@ export default function About() {
       <div className="container-page">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
           <div>
-            <p className="label-mono">About</p>
+            <p className="label-mono">About Me</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink-900 text-balance dark:text-ink-50 sm:text-4xl">
-              I build from customer problems backward
+              I enjoy building software that makes a difference.
             </h2>
 
             <div className="prose-body mt-6">
               <p>
-                I am a Software Engineer - AI at <strong>NewsGenie</strong>, where I build a
-                real-time content protection service for publishers. Outside work, I am building
-                <strong> Regalia Pass On</strong> to help students reuse graduation attire and
-                rebuilding <strong>ReFocus.AI</strong>, my hackathon productivity prototype, for a
-                public launch.
+                I&apos;m a software engineer at <strong>NewsGenie</strong>, where I build AI-powered
+                products and backend services that help publishers protect their content, identify
+                editorial risks, and automate time-consuming workflows.
               </p>
               <p>
-                Previously, at <strong>Arizona State University</strong>, I replaced a forty-hour
-                research workflow with a serverless deep learning pipeline. At
-                <strong> LTIMindtree</strong>, I built financial middleware for CITI Bank and worked
-                on a ten-million-record master data migration for Avery Dennison.
+                My experience spans enterprise software, data engineering, cloud infrastructure,
+                computer vision, and applied AI. At <strong>Arizona State University</strong>, I built a
+                system that reduced a 40-hour research workflow to 2 hours. Before that, at LTIMindtree,
+                I worked on financial systems for Citi and enterprise data pipelines for Avery Dennison,
+                helping solve problems involving millions of customer records.
               </p>
               <p>
-                I earned my M.S. in Computer Science from Arizona State University in December 2025.
-                My team also placed 239th out of 10,000 teams in ICPC 2019. I am based in Mesa,
-                Arizona and open to relocation.
+                Outside work, I enjoy identifying everyday problems and building products around them.
+                One of those products is <strong>Regalia Pass On</strong>, a marketplace I launched to
+                help students access affordable graduation attire.
+              </p>
+              <p>
+                I earned my master&apos;s in Computer Science from Arizona State University in December
+                2025. I&apos;m based in Tempe, Arizona, and open to relocating for opportunities where
+                I can solve meaningful engineering problems, take ownership, and build products that
+                people genuinely find useful.
               </p>
             </div>
           </div>

@@ -11,7 +11,8 @@
     "verify:sql": "node --experimental-strip-types scripts/verify-sql.mts",
     "verify:sims": "node --experimental-strip-types scripts/verify-sims.mts",
     "verify:routes": "node --experimental-strip-types scripts/verify-routes.mts",
-    "verify": "npm run verify:sql && npm run verify:sims"
+    "verify:contact": "node --experimental-strip-types scripts/verify-contact.mts",
+    "verify": "npm run verify:sql && npm run verify:sims && npm run verify:contact"
   },
   "dependencies": {
     "next": "^15.1.0",
