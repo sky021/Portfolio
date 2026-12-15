@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { currentProjects } from '@/content/work'
 import { ArrowUpRightIcon } from '@/components/icons'
 import Reveal from '@/components/Reveal'
@@ -6,15 +7,15 @@ export default function CurrentProjects() {
   return (
     <section aria-labelledby="current-projects-heading">
       <div className="max-w-2xl">
-        <p className="label-mono">Building now</p>
+        <p className="label-mono">Selected work</p>
         <h2
           id="current-projects-heading"
           className="mt-3 text-2xl font-bold tracking-tight text-ink-900 dark:text-ink-50 sm:text-3xl"
         >
-          Products in active development
+          Independent Products
         </h2>
         <p className="mt-3 text-[16px] leading-relaxed text-ink-600 dark:text-ink-400">
-          Two products I am taking from real user problems to public launch.
+          A live marketplace for graduating students and a hackathon prototype for recovering focus.
         </p>
       </div>
 
@@ -53,6 +54,14 @@ export default function CurrentProjects() {
                       <ArrowUpRightIcon className="h-3.5 w-3.5" />
                     </a>
                   ))}
+                  {project.caseStudy && (
+                    <Link
+                      href={`/work/${project.caseStudy}`}
+                      className="text-sm font-semibold text-accent-700 hover:underline dark:text-accent-300"
+                    >
+                      Read the product case study
+                    </Link>
+                  )}
                 </div>
               </article>
             </Reveal>

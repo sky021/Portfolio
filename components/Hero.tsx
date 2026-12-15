@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import HeroBackdrop from '@/components/HeroBackdrop'
-import { profile } from '@/content/work'
+import { profile, regalia } from '@/content/work'
 import {
   ArrowRightIcon,
   DownloadIcon,
@@ -30,7 +30,7 @@ export default function Hero() {
           <div>
             <p className="animate-fade-up label-mono flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-              Currently building at NewsGenie
+              Software Engineer at NewsGenie
             </p>
 
             <h1
@@ -59,17 +59,21 @@ export default function Hero() {
               style={{ animationDelay: '260ms' }}
             >
               <Link href="/#work" className="btn-primary">
-                See the work
+                Explore My Work
                 <ArrowRightIcon className="h-4 w-4" />
               </Link>
               <a
                 href={profile.links.resume}
-                target="_blank"
+                download
                 rel="noopener noreferrer"
                 className="btn-ghost"
               >
                 <DownloadIcon className="h-4 w-4" />
-                Resume
+                Download Resume
+              </a>
+              <a href={regalia.links[0].href} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+                View Live Product
+                <ArrowRightIcon className="h-4 w-4" />
               </a>
               <div className="flex items-center gap-1">
                 <a
@@ -109,11 +113,6 @@ export default function Hero() {
                   <dd className="mt-0.5 text-[13px] font-medium text-ink-700 dark:text-ink-300">
                     {item.label}
                   </dd>
-                  {item.detail && (
-                    <dd className="mt-0.5 text-[11.5px] text-ink-500 dark:text-ink-500">
-                      {item.detail}
-                    </dd>
-                  )}
                 </div>
               ))}
             </dl>
@@ -138,8 +137,7 @@ export default function Hero() {
                 <span className="text-ink-600 dark:text-ink-400">{profile.location}</span>
               </div>
               <div className="flex items-center justify-between gap-2 px-4 py-2.5">
-                <span className="text-ink-500 dark:text-ink-500">M.S. CS</span>
-                <span className="font-mono text-ink-700 dark:text-ink-300">ASU, Dec 2025</span>
+                <span className="text-ink-700 dark:text-ink-300">M.S. Computer Science, Arizona State University</span>
               </div>
               <div className="flex items-center justify-between gap-2 px-4 py-2.5">
                 <span className="text-ink-500 dark:text-ink-500">Focus</span>

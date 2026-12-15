@@ -30,7 +30,10 @@ const expectations: Expectation[] = [
     path: '/',
     contentType: 'text/html',
     contains: [
-      profile.headline,
+      profile.headline.replaceAll('&', '&amp;'),
+      'https://regaliapasson.com/',
+      '/work/regalia-pass-on',
+      'Independent Products',
       'Selected work',
       'Experience',
       ...currentProjects.map((project) => project.title),
@@ -39,14 +42,14 @@ const expectations: Expectation[] = [
   {
     path: '/work',
     contentType: 'text/html',
-    contains: ['Case studies', ...currentProjects.map((project) => project.title)],
+    contains: ['Engineering Case Studies', ...caseStudies.map((study) => `/work/${study.slug}`), ...currentProjects.map((project) => project.title)],
   },
   ...caseStudies.map((study) => ({
     path: `/work/${study.slug}`,
     contentType: 'text/html',
     contains: [study.title],
   })),
-  { path: '/sitemap.xml', contentType: 'xml', contains: ['<urlset'] },
+  { path: '/sitemap.xml', contentType: 'xml', contains: ['<urlset', ...caseStudies.map((study) => `/work/${study.slug}</loc>`)] },
   { path: '/robots.txt', contentType: 'text/plain', contains: ['Sitemap:'] },
   { path: '/opengraph-image', contentType: 'image/' },
   { path: '/Akash_Agrawal.pdf', contentType: 'application/pdf' },

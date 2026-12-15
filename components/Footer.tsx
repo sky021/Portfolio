@@ -44,7 +44,7 @@ export default function Footer() {
           <div>
             <p className="label-mono mb-3">Case studies</p>
             <ul className="space-y-2">
-              {caseStudies.slice(0, 4).map((study) => (
+              {caseStudies.map((study) => (
                 <li key={study.slug}>
                   <Link
                     href={`/work/${study.slug}`}

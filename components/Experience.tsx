@@ -8,9 +8,9 @@ export default function Experience() {
     <section id="experience" className="border-t border-ink-200 py-20 dark:border-ink-800 sm:py-28">
       <div className="container-page">
         <div className="max-w-2xl">
-          <p className="label-mono">Experience</p>
+          <p className="label-mono">Career timeline</p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink-900 text-balance dark:text-ink-50 sm:text-4xl">
-            Four engineering roles, from enterprise data to production AI
+            Professional Experience
           </h2>
         </div>
 
@@ -42,7 +42,7 @@ export default function Experience() {
                       <p className="mt-0.5 text-[15px] font-medium text-accent-700 dark:text-accent-300">
                         {role.company}
                         {role.client && (
-                          <span className="text-ink-500 dark:text-ink-400"> · Client: {role.client}</span>
+                          <span className="text-ink-500 dark:text-ink-400"> — {role.client}</span>
                         )}
                       </p>
 
