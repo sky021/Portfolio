@@ -3,8 +3,8 @@
 import { z } from 'zod'
 
 const contactFormSchema = z.object({
-  name: z.string().trim().min(2, 'Name must be at least 2 characters').max(100),
-  email: z.string().trim().email('Enter a valid email address'),
+  name: z.string().trim().min(2, 'Name must be at least 2 characters').max(100).regex(/^[^\r\n]+$/, 'Enter a single-line name'),
+  email: z.string().trim().email('Enter a valid email address').max(254),
   message: z.string().trim().min(10, 'Message must be at least 10 characters').max(2000),
 })
 

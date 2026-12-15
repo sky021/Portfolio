@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { caseStudies } from '@/content/work'
+import { engineeringStudies } from '@/content/work'
 import { ArrowRightIcon, SparkIcon } from '@/components/icons'
 import Reveal from '@/components/Reveal'
 import CurrentProjects from '@/components/CurrentProjects'
@@ -44,7 +44,7 @@ export default function WorkIndexPage() {
         </div>
 
         <ul className="mt-8 grid gap-5 sm:grid-cols-2">
-          {caseStudies.map((study, index) => (
+          {engineeringStudies.map((study, index) => (
             <li key={study.slug}>
               <Reveal delay={index * 70} className="h-full">
                 <Link
@@ -71,12 +71,12 @@ export default function WorkIndexPage() {
                   </p>
 
                   <div className="mt-4 flex flex-wrap gap-1.5">
-                    {study.outcomes.slice(0, 3).map((outcome) => (
+                    {study.outcomes.map((outcome) => (
                       <span key={outcome.label} className="chip">
                         <strong className="font-mono font-semibold text-ink-800 dark:text-ink-100">
                           {outcome.value}
                         </strong>
-                        {outcome.label.toLowerCase()}
+                        {outcome.label}
                       </span>
                     ))}
                   </div>

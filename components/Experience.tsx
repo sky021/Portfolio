@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { roles } from '@/content/work'
+import { getCaseStudy, roles } from '@/content/work'
 import { ArrowUpRightIcon } from '@/components/icons'
 import Reveal from '@/components/Reveal'
 
@@ -30,7 +30,7 @@ export default function Experience() {
                           current
                         </span>
                       )}
-                      <p className="mt-2 text-[12px] text-ink-500 dark:text-ink-500">
+                      <p className="mt-2 text-[12px] text-ink-500 dark:text-ink-400">
                         {role.location}
                       </p>
                     </div>
@@ -70,15 +70,23 @@ export default function Experience() {
                         ))}
                       </div>
 
-                      {role.caseStudy && (
-                        <Link
-                          href={`/work/${role.caseStudy}`}
-                          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-700 hover:text-accent-600 dark:text-accent-300"
-                        >
-                          Read the case study
-                          <ArrowUpRightIcon className="h-3.5 w-3.5" />
-                        </Link>
-                      )}
+                      <ul aria-label="Related case studies" className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                        {role.caseStudies.map((slug) => {
+                          const study = getCaseStudy(slug)
+                          if (!study) return null
+                          return (
+                            <li key={slug}>
+                              <Link
+                                href={`/work/${slug}`}
+                                className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-700 hover:underline dark:text-accent-300"
+                              >
+                                {study.title}
+                                <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0" />
+                              </Link>
+                            </li>
+                          )
+                        })}
+                      </ul>
                     </div>
                   </div>
                 </div>

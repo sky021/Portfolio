@@ -1,12 +1,12 @@
 import Link from 'next/link'
-import { caseStudies, featuredCaseStudies } from '@/content/work'
+import { engineeringStudies, featuredCaseStudies } from '@/content/work'
 import { ArrowRightIcon, SparkIcon } from '@/components/icons'
 import Reveal from '@/components/Reveal'
 import WorkPreview from '@/components/WorkPreview'
 import CurrentProjects from '@/components/CurrentProjects'
 
 export default function SelectedWork() {
-  const remaining = caseStudies.length - featuredCaseStudies.length
+  const remaining = engineeringStudies.length - featuredCaseStudies.length
 
   return (
     <section id="work" className="py-20 sm:py-28">
@@ -25,9 +25,9 @@ export default function SelectedWork() {
           </div>
           <Link
             href="/work"
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-accent-700 hover:text-accent-600 dark:text-accent-300"
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-accent-700 hover:text-accent-800 dark:hover:text-accent-200 dark:text-accent-300"
           >
-            All {caseStudies.length} case studies
+            All {engineeringStudies.length} case studies
             <ArrowRightIcon className="h-4 w-4" />
           </Link>
         </div>
@@ -67,7 +67,7 @@ export default function SelectedWork() {
                         <strong className="font-mono font-semibold text-ink-800 dark:text-ink-100">
                           {outcome.value}
                         </strong>
-                        {outcome.label.toLowerCase()}
+                        {outcome.label}
                       </span>
                     ))}
                   </div>

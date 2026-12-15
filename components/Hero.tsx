@@ -140,7 +140,7 @@ export default function Hero() {
                 <span className="text-ink-700 dark:text-ink-300">M.S. Computer Science, Arizona State University</span>
               </div>
               <div className="flex items-center justify-between gap-2 px-4 py-2.5">
-                <span className="text-ink-500 dark:text-ink-500">Focus</span>
+                <span className="text-ink-500 dark:text-ink-400">Focus</span>
                 <span className="font-mono text-ink-700 dark:text-ink-300">AI, Backend, Cloud</span>
               </div>
             </div>

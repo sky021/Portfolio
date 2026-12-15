@@ -65,8 +65,6 @@ export type CaseStudy = {
   role: string
   featured: boolean
   demo?: DemoKey
-  /** Shown on the demo frame when the demo is illustrative rather than live. */
-  demoNote?: string
   problem: string
   constraints: string[]
   approach: string[]
@@ -89,7 +87,7 @@ export type Role = {
   summary: string
   highlights: string[]
   stack: string[]
-  caseStudy?: string
+  caseStudies: string[]
 }
 
 export type CurrentProject = {
@@ -174,7 +172,7 @@ export const roles: Role[] = [
       'Built a content protection service that controls how readers and AI agents access publisher content, blocking 96 of 100 test bots in under a second.',
     ],
     stack: ['Python', 'FastAPI', 'LangChain', 'Claude', 'ElevenLabs', 'MongoDB Atlas', 'Neo4j', 'Redis', 'AWS KMS', 'RAGAS', 'Datadog', 'CloudWatch'],
-    caseStudy: 'content-protection',
+    caseStudies: ['legal-risk-detection', 'ai-course-generation', 'content-protection'],
   },
   {
     company: 'Arizona State University',
@@ -190,7 +188,7 @@ export const roles: Role[] = [
       'Cut environment setup time by 90% and reduced configuration mismatches by standardizing deployments with Docker and Terraform.',
     ],
     stack: ['Python', 'PyTorch', 'FairMOT', 'YOLOv8', 'AWS Lambda', 'S3', 'Docker', 'Terraform', 'CloudWatch'],
-    caseStudy: 'particle-tracking',
+    caseStudies: ['particle-tracking'],
   },
   {
     company: 'LTIMindtree',
@@ -206,7 +204,7 @@ export const roles: Role[] = [
       'Secured access to sensitive financial data through single sign-on, role-based access control, and audit logging.',
     ],
     stack: ['Node.js', 'Angular', 'Oracle PL/SQL', 'REST APIs', 'SSO', 'RBAC', 'Jenkins', 'Docker', 'Kubernetes', 'SonarQube'],
-    caseStudy: 'financial-middleware',
+    caseStudies: ['financial-middleware'],
   },
   {
     company: 'LTIMindtree',
@@ -222,7 +220,7 @@ export const roles: Role[] = [
       'Improved data-quality metrics by 4x through automated validation and deduplication.',
     ],
     stack: ['Informatica', 'ETL', 'MDM', 'Python', 'Oracle PL/SQL', 'REST APIs', 'Oracle CRM/CX'],
-    caseStudy: 'master-data-pipeline',
+    caseStudies: ['master-data-pipeline'],
   },
 ]
 
@@ -370,10 +368,8 @@ export const caseStudies: CaseStudy[] = [
     role: 'Design, implementation, evaluation',
     featured: true,
     demo: 'nl2sql',
-    demoNote:
-      'This demo runs real SQL through a TypeScript query engine against an in-browser dataset. Results are computed live. Retrieval scores, model reasoning, and the repair sequence are curated demonstrations based on the project architecture and reported resume metrics; no language model runs in this page.',
     problem:
-      'Business stakeholders needed answers that lived in a relational database but could not write SQL, so every question became a ticket for an analyst. Turnaround averaged three days, and the backlog meant simple questions never got asked at all.',
+      'People who needed answers from a relational database had to wait three days for a query. I wanted them to be able to ask questions in plain English.',
     constraints: [
       'Answers had to be trustworthy because a confidently wrong number is worse than no answer.',
       'The schema was large enough that pasting it into every prompt was neither affordable nor accurate.',
@@ -383,8 +379,8 @@ export const caseStudies: CaseStudy[] = [
     approach: [
       'Schema metadata is chunked per table and embedded into ChromaDB, so each question retrieves only the handful of tables it actually needs instead of the entire catalog. This keeps the prompt small and cuts the model\'s opportunity to invent columns.',
       'Generation runs inside a LangGraph state machine rather than a single call. The graph generates SQL, validates it against the retrieved schema, executes it, and inspects the result. Any failure routes back to a repair node with the error message attached as context.',
-      'The repair loop is bounded at three attempts. Each retry sees the previous SQL and the exact database error, which is usually enough to fix a bad column reference or a broken join on the second pass.',
-      'Quality was measured rather than assumed. RAGAS evaluation over a labelled question set produced 0.71 retrieval precision and confirmed a 60% drop in hallucinated fields after the schema-retrieval and prompting changes.',
+      'After the initial query, the agent can retry up to three times. Each retry uses the previous SQL and the database error to correct problems such as invalid column references.',
+      'I evaluated the agent with RAGAS and tuned the prompts. Retrieval precision reached 0.71 and hallucinations fell by 60%.',
     ],
     diagram: {
       cols: 5,
@@ -417,7 +413,7 @@ export const caseStudies: CaseStudy[] = [
         rationale:
           'A full schema dump inflated token cost and gave the model far more surface area to hallucinate against. Narrow context measurably improved correctness.',
         tradeoff:
-          'Retrieval can miss a table that a question genuinely needs, which turns a hallucination problem into a recall problem. Measuring retrieval precision separately is what made this tractable.',
+          'A small set of tables can omit one needed for a join. Precision measures the relevance of returned results. It cannot tell us whether every required table was found.',
       },
       {
         title: 'A state graph rather than a single prompt',
@@ -431,7 +427,7 @@ export const caseStudies: CaseStudy[] = [
         title: 'Cap the retry loop at three',
         choice: 'Bounded retries with the error message carried into each attempt.',
         rationale:
-          'Nearly all recoverable failures resolved by the second attempt. An unbounded loop mostly burns tokens on questions that were never answerable.',
+          'A retry can fix a malformed query. Repeated retries also increase latency and model costs, especially when the schema lacks the requested data.',
         tradeoff:
           'Genuinely hard questions fail rather than eventually succeeding, so the agent has to say so honestly instead of guessing.',
       },
@@ -439,7 +435,7 @@ export const caseStudies: CaseStudy[] = [
         title: 'Evaluate with RAGAS before tuning prompts',
         choice: 'Measure retrieval precision and hallucination rate on a labelled set.',
         rationale:
-          'Without a baseline, prompt changes are guesswork. Numbers made it clear that retrieval, not phrasing, was the dominant error source.',
+          'Tracking both measures helps separate irrelevant schema results from errors in the generated query.',
         tradeoff:
           'Building and labelling the evaluation set took real time up front before any accuracy gain appeared.',
       },
@@ -448,7 +444,7 @@ export const caseStudies: CaseStudy[] = [
       { value: '3 days to under 1 hour', label: 'Query turnaround' },
       { value: '0.71', label: 'Retrieval precision', detail: 'RAGAS evaluation' },
       { value: '60%', label: 'Fewer hallucinations' },
-      { value: '3', label: 'Bounded repair attempts' },
+      { value: '3', label: 'Maximum retries' },
     ],
     stack: [
       { group: 'Agent', items: ['LangGraph', 'LangChain', 'HuggingFace', 'RAG'] },
@@ -465,8 +461,6 @@ export const caseStudies: CaseStudy[] = [
     role: 'Software Engineer',
     featured: true,
     demo: 'revocation',
-    demoNote:
-      'Abstracted representation. This demo illustrates the access-control and key-revocation model only. It contains no proprietary code, customer data, or production configuration.',
     problem:
       'Publishers need to decide who can read their work as both human readers and AI agents request content.',
     constraints: [
@@ -579,25 +573,23 @@ export const caseStudies: CaseStudy[] = [
     role: 'Architecture, implementation, cost tuning',
     featured: true,
     demo: 'lambdalens',
-    demoNote:
-      'Simulation. The topology follows the project architecture documented in the resume. Frames, logs, and timing values are illustrative. The relative cost comparison is calibrated only to the reported 50% reduction.',
     problem:
-      'Analyzing video for faces and key scenes on a persistent GPU box meant paying for idle capacity between jobs, and a burst of uploads would queue behind whatever was already running.',
+      'The pipeline needed to analyze multiple video streams concurrently while keeping infrastructure costs down.',
     constraints: [
       'Load was bursty and unpredictable, so fixed capacity was either wasteful or too small.',
       'Cold starts had to stay within an acceptable latency budget despite a heavy vision container.',
       'Every stage needed to be observable enough to debug a single failed frame.',
     ],
     approach: [
-      'Uploads land in S3, which emits events into SQS. Lambda consumes that queue, so concurrency follows the actual arrival rate and there is no idle compute between bursts. A queue between storage and compute also means a spike is absorbed rather than dropped.',
+      'I used AWS Lambda to process multiple streams concurrently. The simulation illustrates how a queue can buffer incoming work when frames arrive faster than workers can process them.',
       'FFmpeg decodes video into frames and OpenCV handles preprocessing before a ResNet-34 model classifies each frame. Running inference inside the same function avoids a network hop per frame.',
-      'The container was the cost problem. Trimming layers, pruning build dependencies, and shrinking the image reduced cloud costs by 50%.',
-      'Structured CloudWatch logs carry a correlation identifier through every stage, so a single frame can be traced end to end instead of guessing which invocation failed.',
+      'I optimized Docker builds, cutting cloud costs by 50%.',
+      'I standardized CloudWatch logs for monitoring. The simulation illustrates how a frame identifier can connect events across stages.',
     ],
     diagram: {
       cols: 5,
       rows: 3,
-      caption: 'The queue decouples arrival rate from processing rate, so bursts absorb instead of dropping.',
+      caption: 'Illustrative architecture. SQS buffers events from S3 while Lambda workers process frames.',
       nodes: [
         { id: 'up', label: 'Upload', sublabel: 'video', col: 0, row: 1, kind: 'client' },
         { id: 's3', label: 'S3', sublabel: 'object store', col: 1, row: 1, kind: 'store' },
@@ -620,9 +612,9 @@ export const caseStudies: CaseStudy[] = [
     decisions: [
       {
         title: 'Serverless instead of a persistent worker',
-        choice: 'S3 events into SQS into Lambda.',
+        choice: 'Run video analysis on AWS Lambda.',
         rationale:
-          'Workload arrived in bursts. Paying per invocation matched spend to actual usage and removed the idle cost entirely.',
+          'Paying per invocation lets compute spending follow demand between bursts.',
         tradeoff:
           'Accepted cold starts and hard execution limits, which constrained how large a single unit of work could be.',
       },
@@ -630,13 +622,13 @@ export const caseStudies: CaseStudy[] = [
         title: 'Optimize the image before optimizing the model',
         choice: 'Aggressive container slimming.',
         rationale:
-          'Profiling showed image pull and initialization dominated cost, not inference. The cheapest 50% came from the build, not the math.',
+          'Reducing the size of the deployment package can shorten initialization without changing the model.',
         tradeoff:
           'A leaner image is more brittle. Dependencies have to be pinned deliberately, and upgrades break more visibly.',
       },
       {
-        title: 'Correlation identifiers in structured logs',
-        choice: 'One traceable identifier threaded through every stage.',
+        title: 'Consistent monitoring across streams',
+        choice: 'Standardize CloudWatch logs.',
         rationale:
           'With concurrent invocations, unstructured logs make a single failure effectively unfindable.',
         tradeoff:
@@ -650,7 +642,7 @@ export const caseStudies: CaseStudy[] = [
     stack: [
       { group: 'Compute', items: ['AWS Lambda', 'Docker'] },
       { group: 'Vision', items: ['OpenCV', 'FFmpeg', 'ResNet-34'] },
-      { group: 'Data', items: ['S3', 'SQS', 'MongoDB'] },
+      { group: 'Data', items: ['MongoDB'] },
       { group: 'Observability', items: ['CloudWatch'] },
     ],
     links: [{ label: 'Source on GitHub', href: 'https://github.com/sky021/LambdaLens' }],
@@ -664,8 +656,6 @@ export const caseStudies: CaseStudy[] = [
     role: 'AI Engineer',
     featured: true,
     demo: 'tracking',
-    demoNote:
-      'Simulation. Particle motion is generated in the browser to demonstrate the tracking and re-identification behaviour, including an occlusion event. It is not real research footage.',
     problem:
       'Geotechnical researchers were measuring soil particle movement by hand, frame by frame. A single experimental cycle consumed around forty hours of manual annotation, which capped how many experiments could realistically be run.',
     constraints: [
@@ -746,16 +736,16 @@ export const caseStudies: CaseStudy[] = [
     role: 'Software Engineer',
     featured: false,
     problem:
-      'Configuration changes across financial environments were applied by hand. That is slow, and in a regulated system it is also a compliance liability because there is no reliable record of who changed what.',
+      'Manual configuration changes took time across financial systems. Automating them also required clear controls over who could make a change and how it could be traced.',
     constraints: [
-      'Every change needed an attributable audit trail.',
+      'Changes needed to be traceable.',
       'Access had to be role-scoped, not shared.',
       'Nothing could ship without passing quality gates.',
     ],
     approach: [
       'A Node.js middleware layer with an Angular front end replaced manual configuration steps with reviewed, repeatable operations, so the same change could be promoted across environments without hand-editing.',
-      'Security was built into the layer rather than bolted on: single sign-on for identity, role-based access control for authorization, and full audit logging so every mutation is attributable after the fact.',
-      'Throughput came from the data layer. Oracle PL/SQL tuning, REST integration, and parallel execution together moved processing 35% faster.',
+      'I integrated single sign-on, role-based access control, and audit logging so access to sensitive financial data was controlled and traceable.',
+      'I improved financial data processing speed by 35% by optimizing Oracle PL/SQL and integrating REST APIs.',
       'A Jenkins pipeline with Docker, Kubernetes, and SonarQube enforced code review and static analysis as a merge requirement rather than a convention.',
     ],
     diagram: {
@@ -781,7 +771,7 @@ export const caseStudies: CaseStudy[] = [
     decisions: [
       {
         title: 'Audit logging as a first-class feature',
-        choice: 'Every mutation recorded with actor and payload.',
+        choice: 'Use audit logs to trace configuration changes to the responsible user.',
         rationale:
           'In a financial system, being unable to answer who changed a value is itself the defect.',
         tradeoff: 'Additional write volume and storage on every operation.',
@@ -875,7 +865,12 @@ export const caseStudies: CaseStudy[] = [
   },
 ]
 
-export const featuredCaseStudies = caseStudies.filter((study) => study.featured)
+// Products already link to their case studies above the engineering grid.
+export const engineeringStudies = caseStudies.filter(
+  (study) => !currentProjects.some((project) => project.caseStudy === study.slug)
+)
+
+export const featuredCaseStudies = engineeringStudies.filter((study) => study.featured)
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return caseStudies.find((study) => study.slug === slug)

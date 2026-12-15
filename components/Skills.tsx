@@ -49,7 +49,7 @@ export default function Skills() {
                     <p className="mt-0.5 text-[14px] text-ink-600 dark:text-ink-400">
                       {entry.school} · {entry.location}
                     </p>
-                    <p className="mt-0.5 font-mono text-[12px] text-ink-500 dark:text-ink-500">
+                    <p className="mt-0.5 font-mono text-[12px] text-ink-500 dark:text-ink-400">
                       {entry.period}{entry.gpa && ` · GPA ${entry.gpa}`}
                     </p>
                     <p className="mt-2.5 text-[13px] leading-relaxed text-ink-500 dark:text-ink-400">

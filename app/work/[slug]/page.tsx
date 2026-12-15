@@ -182,7 +182,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           {study.roadmap && (
             <section className="mt-12">
               <SectionTitle>Future roadmap</SectionTitle>
-              <p className="prose-body">{study.roadmap}</p>
+              <div className="prose-body"><p>{study.roadmap}</p></div>
             </section>
           )}
         </div>

@@ -47,10 +47,10 @@ function segment(sql: string): Segment[] {
 
 const classFor: Record<Segment['type'], string> = {
   plain: 'text-ink-700 dark:text-ink-200',
-  string: 'text-emerald-600 dark:text-emerald-400',
+  string: 'text-emerald-700 dark:text-emerald-400',
   keyword: 'font-semibold text-violet-600 dark:text-violet-400',
-  func: 'text-accent-600 dark:text-accent-300',
-  number: 'text-amber-600 dark:text-amber-400',
+  func: 'text-accent-700 dark:text-accent-300',
+  number: 'text-amber-700 dark:text-amber-400',
 }
 
 export default function SqlBlock({
@@ -63,7 +63,7 @@ export default function SqlBlock({
   const segments = useMemo(() => segment(sql), [sql])
 
   return (
-    <pre
+    <pre tabIndex={0}
       className={`scrollbar-slim overflow-x-auto rounded-lg bg-ink-50 p-3.5 font-mono text-[12.5px] leading-relaxed dark:bg-ink-950/70 ${className}`}
     >
       <code>

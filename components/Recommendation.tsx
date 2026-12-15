@@ -47,7 +47,7 @@ export default function Recommendation() {
                   <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-ink-500 dark:text-ink-400">
                     {recommendation.role}
                   </p>
-                  <p className="mt-1 font-mono text-[11px] text-ink-500 dark:text-ink-500">
+                  <p className="mt-1 font-mono text-[11px] text-ink-500 dark:text-ink-400">
                     {recommendation.relationship} | {recommendation.date}
                   </p>
                 </div>
@@ -56,7 +56,7 @@ export default function Recommendation() {
                   href={profile.links.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-accent-700 hover:text-accent-600 dark:text-accent-300 dark:hover:text-accent-200"
+                  className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-accent-700 hover:text-accent-800 dark:hover:text-accent-200 dark:text-accent-300"
                 >
                   <LinkedInIcon className="h-4 w-4" />
                   View on LinkedIn
