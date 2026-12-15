@@ -1,8 +1,7 @@
 'use client'
 
-import { useActionState, useEffect, useRef } from 'react'
+import { useActionState, useState } from 'react'
 import {
-  initialContactState,
   submitContactForm,
   type ContactFormState,
 } from '@/app/actions/contact'
@@ -27,15 +26,19 @@ function FieldError({ messages }: { messages?: string[] }) {
 }
 
 export default function Contact() {
+  const [draft, setDraft] = useState({ name: '', email: '', message: '' })
   const [state, formAction, isPending] = useActionState<ContactFormState, FormData>(
-    submitContactForm,
-    initialContactState
+    async (previous, data) => {
+      try {
+        const result = await submitContactForm(previous, data)
+        if (result.success) setDraft({ name: '', email: '', message: '' })
+        return result
+      } catch {
+        return { success: false, message: 'Couldn’t confirm submission. Please email me directly.' }
+      }
+    },
+    { success: false, message: '' }
   )
-  const formRef = useRef<HTMLFormElement>(null)
-
-  useEffect(() => {
-    if (state.success) formRef.current?.reset()
-  }, [state.success])
 
   return (
     <section id="contact" className="border-t border-ink-200 py-20 dark:border-ink-800 sm:py-28">
@@ -44,11 +47,12 @@ export default function Contact() {
           <div>
             <p className="label-mono">Contact</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink-900 text-balance dark:text-ink-50 sm:text-4xl">
-              Hiring, or want to dig into one of these systems?
+              Let&apos;s Build Something Meaningful
             </h2>
             <p className="mt-4 text-[17px] leading-relaxed text-ink-600 dark:text-ink-400">
-              Happy to walk through any of the architecture decisions in detail, including the ones
-              that did not work out. Fastest way to reach me is email.
+              I&apos;m open to software engineering opportunities where I can solve challenging problems,
+              take ownership, and build products that deliver real value. If my experience aligns
+              with what your team is building, I&apos;d love to connect and learn more.
             </p>
 
             <ul className="mt-8 space-y-3">
@@ -97,13 +101,16 @@ export default function Contact() {
             </div>
           </div>
 
-          <form ref={formRef} action={formAction} className="space-y-4">
+          <form action={formAction} className="space-y-4">
             <div>
               <label htmlFor="name" className="label-mono mb-1.5 block">
                 Name
               </label>
               <input
                 id="name"
+                value={draft.name}
+                readOnly={isPending}
+                onChange={(event) => setDraft({ ...draft, name: event.target.value })}
                 name="name"
                 type="text"
                 required
@@ -121,6 +128,9 @@ export default function Contact() {
               </label>
               <input
                 id="email"
+                value={draft.email}
+                readOnly={isPending}
+                onChange={(event) => setDraft({ ...draft, email: event.target.value })}
                 name="email"
                 type="email"
                 required
@@ -138,6 +148,9 @@ export default function Contact() {
               </label>
               <textarea
                 id="message"
+                value={draft.message}
+                readOnly={isPending}
+                onChange={(event) => setDraft({ ...draft, message: event.target.value })}
                 name="message"
                 required
                 rows={6}
@@ -170,7 +183,12 @@ export default function Contact() {
                 }`}
               >
                 {state.success && <CheckIcon className="mt-0.5 h-4 w-4 shrink-0" />}
-                {state.message}
+                <span>
+                  {state.message}{' '}
+                  {!state.success && (
+                    <a className="break-all underline" href={`mailto:${profile.email}`}>{profile.email}</a>
+                  )}
+                </span>
               </p>
             )}
           </form>
