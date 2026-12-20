@@ -250,31 +250,29 @@ export default function TrackingDemo() {
             >
               {showTrails ? 'Hide trails' : 'Show trails'}
             </button>
-            <button
-              type="button"
-              onClick={() => setPaused((value) => !value)}
-              className="btn-ghost !px-3 !py-2 !text-xs"
-            >
-              {paused ? <PlayIcon className="h-3 w-3" /> : <PauseIcon className="h-3 w-3" />}
-              {paused ? 'Resume' : 'Pause'}
-            </button>
-            <button type="button" onClick={reset} className="btn-ghost !px-3 !py-2 !text-xs">
-              <ResetIcon className="h-3.5 w-3.5" />
-              Reset
-            </button>
+            {reduced ? (
+              <span className="chip">Static preview for reduced motion</span>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setPaused((value) => !value)}
+                  className="btn-ghost !px-3 !py-2 !text-xs"
+                >
+                  {paused ? <PlayIcon className="h-3 w-3" /> : <PauseIcon className="h-3 w-3" />}
+                  {paused ? 'Resume' : 'Pause'}
+                </button>
+                <button type="button" onClick={reset} className="btn-ghost !px-3 !py-2 !text-xs">
+                  <ResetIcon className="h-3.5 w-3.5" />
+                  Reset
+                </button>
+              </>
+            )}
           </>
-        }
-        footer={
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="chip">Reported project result: 3,500+ entities</span>
-            <span className="chip">Reported result: 0.82 mAP</span>
-            <span className="chip">YOLOv8 detection</span>
-            <span className="chip">FairMOT re-identification</span>
-          </div>
         }
       >
         <div className="overflow-hidden rounded-lg border border-ink-200 dark:border-ink-800">
-          <canvas ref={canvasRef} className="block w-full" />
+          <canvas role="img" aria-label="Simulated particles crossing a temporary obstruction with predicted paths" ref={canvasRef} className="block w-full" />
         </div>
 
         <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,280px)]">

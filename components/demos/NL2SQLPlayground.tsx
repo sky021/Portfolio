@@ -320,7 +320,7 @@ export default function NL2SQLPlayground() {
         title="NL2SQL Agent Playground"
         subtitle="Choose a sample question to replay the agent steps and run SQL locally."
         kind="live"
-        note="The SQL is executed by a TypeScript query engine against a five-table in-browser dataset. Results, row counts, timings, and errors are computed live. The retrieval scores, model reasoning, and repair sequence are curated demonstrations based on the project architecture and reported resume metrics; no language model runs in this page."
+        note="SQL runs locally on five sample tables. Retrieval scores and corrections are scripted. No language model runs here."
         controls={
           <>
             <button
@@ -341,9 +341,7 @@ export default function NL2SQLPlayground() {
         footer={
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap gap-2">
-              <span className="chip">0.71 retrieval precision</span>
-              <span className="chip">60% fewer hallucinations</span>
-              <span className="chip">Up to 3 retries</span>
+              <span className="chip">Agent limit of 3 attempts including the first query</span>
             </div>
             <button
               type="button"
@@ -406,7 +404,7 @@ export default function NL2SQLPlayground() {
                         {chunk.table}
                       </span>
                       {chunksRevealed && hit && (
-                        <span className={isSelected ? 'font-semibold' : 'opacity-60'}>
+                        <span className={isSelected ? 'font-semibold' : 'font-normal'}>
                           {hit.score.toFixed(2)}
                         </span>
                       )}

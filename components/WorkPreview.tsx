@@ -79,7 +79,7 @@ function LambdaLensPreview() {
       <text x={22} y={73} fontSize={8} className="fill-ink-600 font-mono dark:fill-ink-300">S3</text>
 
       <rect x={78} y={58} width={44} height={24} rx={5} className="fill-white stroke-amber-500/60 dark:fill-ink-900" strokeWidth={1} />
-      <text x={84} y={73} fontSize={8} className="fill-amber-600 font-mono dark:fill-amber-400">SQS</text>
+      <text x={84} y={73} fontSize={8} className="fill-amber-600 font-mono dark:fill-amber-400">FFmpeg</text>
 
       <path d="M58 70 L76 70" className="stroke-ink-300 dark:stroke-ink-700" strokeWidth={1.2} />
 
@@ -107,10 +107,10 @@ function LambdaLensPreview() {
       ))}
 
       <rect x={244} y={44} width={60} height={24} rx={5} className="fill-white stroke-fuchsia-500/50 dark:fill-ink-900" strokeWidth={1} />
-      <text x={250} y={59} fontSize={7.5} className="fill-fuchsia-600 font-mono dark:fill-fuchsia-400">ResNet-34</text>
+      <text x={250} y={59} fontSize={7.5} className="fill-fuchsia-600 font-mono dark:fill-fuchsia-400">FaceNet</text>
 
       <rect x={244} y={76} width={60} height={24} rx={5} className="fill-white stroke-emerald-500/50 dark:fill-ink-900" strokeWidth={1} />
-      <text x={250} y={91} fontSize={7.5} className="fill-emerald-600 font-mono dark:fill-emerald-400">MongoDB</text>
+      <text x={250} y={91} fontSize={7.5} className="fill-emerald-600 font-mono dark:fill-emerald-400">S3 results</text>
     </Frame>
   )
 }

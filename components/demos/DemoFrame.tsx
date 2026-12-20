@@ -32,7 +32,7 @@ export default function DemoFrame({
 
   return (
     <section className="surface overflow-hidden">
-      <header className="flex flex-col gap-4 border-b border-ink-200 p-5 dark:border-ink-800 sm:flex-row sm:items-start sm:justify-between sm:p-6">
+      <header className="flex flex-col gap-4 border-b border-ink-200 p-5 dark:border-ink-800 lg:flex-row lg:items-start lg:justify-between sm:p-6">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
             <h3 className="text-lg font-semibold text-ink-900 dark:text-ink-50">{title}</h3>

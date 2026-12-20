@@ -6,8 +6,7 @@
  *
  * Model: frames arrive at a fixed rate into a queue. A bounded worker pool pulls
  * from the queue; a worker that has been idle longer than the warm window pays a
- * cold-start penalty before processing. Cost accrues per processed frame from the
- * container profile, which is where the real project's saving came from.
+ * cold-start penalty before processing.
  */
 
 export type Profile = {
@@ -17,29 +16,28 @@ export type Profile = {
   coldStartMs: number
   /** Illustrative timing input, not a measured production benchmark. */
   processMs: number
-  /** Relative cost index calibrated to the reported 50% reduction. */
-  relativeCost: number
+  sampleEvery: number
 }
 
 export const PROFILES: Record<Profile['id'], Profile> = {
   baseline: {
     id: 'baseline',
-    label: 'Before container tuning',
+    label: 'Every second',
     coldStartMs: 2600,
     processMs: 520,
-    relativeCost: 1,
+    sampleEvery: 1,
   },
   optimized: {
     id: 'optimized',
-    label: 'After container tuning',
-    coldStartMs: 900,
-    processMs: 430,
-    relativeCost: 0.5,
+    label: 'Every 10s',
+    coldStartMs: 2600,
+    processMs: 520,
+    sampleEvery: 10,
   },
 }
 
 export const MAX_WORKERS = 8
-export const ARRIVAL_PER_SEC = 7.5
+export const ARRIVAL_PER_SEC = 50
 const WARM_IDLE_MS = 4200
 const MAX_QUEUE = 40
 const MAX_LOGS = 60
@@ -68,6 +66,9 @@ export type Detection = {
 }
 
 export type Sim = {
+  sourceFrames: number
+  selectedFrames: number
+  dropped: number
   clockMs: number
   arrivalCarry: number
   nextFrameId: number
@@ -84,6 +85,9 @@ export type Sim = {
 
 export function createSim(): Sim {
   return {
+    sourceFrames: 0,
+    selectedFrames: 0,
+    dropped: 0,
     clockMs: 0,
     arrivalCarry: 0,
     nextFrameId: 1001,
@@ -111,8 +115,6 @@ export function frameNoise(frameId: number, salt: number): number {
   return x - Math.floor(x)
 }
 
-const DETECTION_LABELS = ['face', 'face', 'scene-cut', 'face', 'logo']
-
 export function formatClock(ms: number): string {
   const total = Math.floor(ms)
   const seconds = Math.floor(total / 1000) % 60
@@ -124,12 +126,15 @@ export function formatClock(ms: number): string {
 export function step(sim: Sim, deltaMs: number, profile: Profile) {
   sim.clockMs += deltaMs
 
-  // Arrivals: upload -> S3 -> SQS.
+  // Accelerated playback of one candidate per second of video.
   sim.arrivalCarry += (deltaMs / 1000) * ARRIVAL_PER_SEC
   while (sim.arrivalCarry >= 1) {
     sim.arrivalCarry -= 1
     const frameId = sim.nextFrameId
     sim.nextFrameId += 1
+    sim.sourceFrames += 1
+    if ((sim.sourceFrames - 1) % profile.sampleEvery !== 0) continue
+    sim.selectedFrames += 1
     sim.queue.push(frameId)
     sim.frameEnqueuedAt.set(frameId, sim.clockMs)
   }
@@ -158,7 +163,7 @@ export function step(sim: Sim, deltaMs: number, profile: Profile) {
       }
 
       const confidence = 0.86 + frameNoise(frameId, 3) * 0.13
-      const label = DETECTION_LABELS[frameId % DETECTION_LABELS.length]
+      const label = confidence < 0.9 ? 'unknown' : 'match'
       sim.lastDetection = { frameId, confidence, label }
 
       sim.logs.push({
@@ -199,11 +204,15 @@ export function step(sim: Sim, deltaMs: number, profile: Profile) {
   // timestamps for anything shed so the map cannot grow without limit.
   if (sim.queue.length > MAX_QUEUE) {
     const shed = sim.queue.splice(0, sim.queue.length - MAX_QUEUE)
+    sim.dropped += shed.length
     for (const frameId of shed) sim.frameEnqueuedAt.delete(frameId)
   }
 }
 
 export type View = {
+  sourceFrames: number
+  selectedFrames: number
+  dropped: number
   clockMs: number
   queueDepth: number
   workers: { state: WorkerState; progress: number; frameId: number | null }[]
@@ -217,6 +226,9 @@ export type View = {
 
 export function project(sim: Sim): View {
   return {
+    sourceFrames: sim.sourceFrames,
+    selectedFrames: sim.selectedFrames,
+    dropped: sim.dropped,
     clockMs: sim.clockMs,
     queueDepth: sim.queue.length,
     workers: sim.workers.map((worker) => ({
