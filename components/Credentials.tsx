@@ -1,59 +1,24 @@
 import { credentials } from '@/content/work'
-import { ArrowUpRightIcon, AwardIcon, UsersIcon } from '@/components/icons'
+import { AwardIcon } from '@/components/icons'
 import Reveal from '@/components/Reveal'
-
-const iconFor = {
-  award: AwardIcon,
-  community: UsersIcon,
-}
 
 export default function Credentials() {
   return (
-    <section aria-label="Credentials" className="border-t border-ink-200 py-16 dark:border-ink-800">
-      <div className="container-page">
-        <p className="label-mono mb-8">Achievements</p>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {credentials.map((item, index) => {
-            const Icon = iconFor[item.kind]
-            const card = (
-              <div className="h-full rounded-xl border border-ink-200 p-4 transition-colors dark:border-ink-800">
-                <Icon className="h-5 w-5 text-accent-600 dark:text-accent-400" />
-                <h3 className="mt-3 text-[14px] font-semibold leading-snug text-ink-900 dark:text-ink-50">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-ink-500 dark:text-ink-400">
-                  {item.detail}
-                </p>
-                {'href' in item && (
-                  <span className="mt-3 inline-flex items-center gap-1 text-[12px] font-semibold text-accent-700 dark:text-accent-300">
-                    {item.linkLabel}
-                    <ArrowUpRightIcon className="h-3 w-3" />
-                  </span>
-                )}
+    <section className="container-page pb-16 pt-10">
+      <h2 className="text-2xl font-bold tracking-tight dark:text-ink-50">Achievements</h2>
+      <ul className="mt-5 grid gap-5 sm:grid-cols-2">
+        {credentials.map((item, index) => (
+          <li key={item.title}>
+            <Reveal delay={index * 60} className="flex gap-3">
+              <AwardIcon className="mt-1 h-5 w-5 shrink-0 text-accent-700 dark:text-accent-400" />
+              <div>
+                <h3 className="font-semibold">{item.title}</h3>
+                <p className="mt-1 text-sm text-ink-600 dark:text-ink-400">{item.detail}</p>
               </div>
-            )
-
-            return (
-              <li key={item.title}>
-                <Reveal delay={index * 60} className="h-full">
-                  {'href' in item ? (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block h-full rounded-xl hover:bg-ink-50 dark:hover:bg-ink-900"
-                    >
-                      {card}
-                    </a>
-                  ) : (
-                    card
-                  )}
-                </Reveal>
-              </li>
-            )
-          })}
-        </ul>
-      </div>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

@@ -1,10 +1,10 @@
 # Akash Agrawal
 
-**Software Engineer | AI, Backend & Cloud**
+**Software Engineer in Tempe, Arizona**
 
 [agrawalakash.com](https://agrawalakash.com/) · [Engineering case studies](https://agrawalakash.com/work)
 
-My engineering portfolio featuring live products, interactive technical demonstrations, system architecture, engineering trade-offs, and measurable outcomes across AI, backend, and cloud engineering.
+I build software for publishers at NewsGenie. My portfolio covers applied AI, backend engineering and computer vision, with four interactive demos and a live product.
 
 ## Independent products
 
@@ -14,7 +14,7 @@ My engineering portfolio featuring live products, interactive technical demonstr
 
 ## Engineering case studies
 
-At NewsGenie I built [pre-publication legal-risk checks](https://agrawalakash.com/work/legal-risk-detection) covering six countries and [automated generation of 34 AI-adoption courses](https://agrawalakash.com/work/ai-course-generation), saving 1,000+ hours annually. Separate access-control tests blocked 96 of 100 test bots in under a second.
+At NewsGenie I built [pre-publication regulatory checks](https://agrawalakash.com/work/legal-risk-detection) covering six countries and [automated generation of 34 AI-adoption courses](https://agrawalakash.com/work/ai-course-generation), saving 1,000+ hours annually. Separate access-control tests blocked 96 of 100 test bots in under a second.
 
 At LTIMindtree I worked on [financial systems automation](https://agrawalakash.com/work/financial-middleware) for Citi and [customer data consolidation](https://agrawalakash.com/work/master-data-pipeline) for Avery Dennison.
 
@@ -24,9 +24,9 @@ Four case studies include an in-browser demo. Each one starts with the problem, 
 
 | Case study | Demo | What it does |
 | --- | --- | --- |
-| [NL2SQL Agent](https://agrawalakash.com/work/nl2sql-agent) | Real SQL | Turns a question into verified SQL, then repairs bad queries |
+| [NL2SQL Agent](https://agrawalakash.com/work/nl2sql-agent) | Real SQL | Replays sample questions and repairs, running the SQL locally |
 | [Content protection](https://agrawalakash.com/work/content-protection) | Real encryption | Encrypts an article locally and simulates revocation |
-| [LambdaLens](https://agrawalakash.com/work/lambdalens) | Simulation | Runs a serverless video pipeline and shows the cost cut |
+| [LambdaLens](https://agrawalakash.com/work/lambdalens) | Simulation | Compares frame sampling intervals before facial recognition |
 | [Particle tracking](https://agrawalakash.com/work/particle-tracking) | Simulation | Illustrates how identity can be recovered after occlusion |
 
 Demos are labeled as real logic, simulation, or an abstracted model. None of them use live production data.
@@ -49,10 +49,10 @@ npm run lint           # lint
 npm run verify         # check SQL, simulations, encryption, and contact handling
 npm run verify:contact # simulated provider responses, no email sent
 npm run verify:sql     # 61 SQL engine checks
-npm run verify:sims    # 46 simulation and crypto checks
+npm run verify:sims    # 50 simulation and crypto checks
 ```
 
-To check every route and every local asset against a running server:
+Run `npx tsc --noEmit` for type checks. Start the production server, then run the route checks in a second terminal. These verify local assets, project social cards and the SHA-256 of the approved resume at `public/Akash_Agrawal.pdf`. Update the expected digest in `scripts/verify-routes.mts` only when replacing the approved file.
 
 ```bash
 npm run start
@@ -84,7 +84,7 @@ Copy `.env.example` to `.env.local` if you want to change them.
 ```
 app/           Pages, metadata, and the contact form
 components/    Site UI and the four demos
-content/       All copy: profile, roles, current projects, case studies
+content/       Shared content for profile, roles, current projects, case studies
 lib/           SQL engine, simulations, and encryption
 scripts/       Verification checks
 legacy/        Previous static site, kept for reference

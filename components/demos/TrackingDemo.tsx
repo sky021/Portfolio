@@ -250,31 +250,29 @@ export default function TrackingDemo() {
             >
               {showTrails ? 'Hide trails' : 'Show trails'}
             </button>
-            <button
-              type="button"
-              onClick={() => setPaused((value) => !value)}
-              className="btn-ghost !px-3 !py-2 !text-xs"
-            >
-              {paused ? <PlayIcon className="h-3 w-3" /> : <PauseIcon className="h-3 w-3" />}
-              {paused ? 'Resume' : 'Pause'}
-            </button>
-            <button type="button" onClick={reset} className="btn-ghost !px-3 !py-2 !text-xs">
-              <ResetIcon className="h-3.5 w-3.5" />
-              Reset
-            </button>
+            {reduced ? (
+              <span className="chip">Static preview for reduced motion</span>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setPaused((value) => !value)}
+                  className="btn-ghost !px-3 !py-2 !text-xs"
+                >
+                  {paused ? <PlayIcon className="h-3 w-3" /> : <PauseIcon className="h-3 w-3" />}
+                  {paused ? 'Resume' : 'Pause'}
+                </button>
+                <button type="button" onClick={reset} className="btn-ghost !px-3 !py-2 !text-xs">
+                  <ResetIcon className="h-3.5 w-3.5" />
+                  Reset
+                </button>
+              </>
+            )}
           </>
-        }
-        footer={
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="chip">Reported project result: 3,500+ entities</span>
-            <span className="chip">Reported result: 0.82 mAP</span>
-            <span className="chip">YOLOv8 detection</span>
-            <span className="chip">FairMOT re-identification</span>
-          </div>
         }
       >
         <div className="overflow-hidden rounded-lg border border-ink-200 dark:border-ink-800">
-          <canvas ref={canvasRef} className="block w-full" />
+          <canvas role="img" aria-label="Simulated particles crossing a temporary obstruction with predicted paths" ref={canvasRef} className="block w-full" />
         </div>
 
         <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,280px)]">
@@ -283,7 +281,7 @@ export default function TrackingDemo() {
             <Stat label="Predicting" value={String(hud.lost)} hint="inside occlusion" />
             <Stat label="Re-identified" value={String(hud.reids)} hint="identity recovered" />
             <Stat label="Tracks created" value={String(hud.total)} hint="cumulative" />
-            <Stat label="Fragmentations" value={String(hud.fragmentations)} hint="identity lost" />
+            <Stat label="Track breaks" value={String(hud.fragmentations)} hint="identity lost" />
             <Stat
               label="Render"
               value={fps > 0 ? `${fps.toFixed(0)} fps` : 'static'}
@@ -293,10 +291,10 @@ export default function TrackingDemo() {
 
           <div className="space-y-3">
             <div className="rounded-lg border border-ink-200 p-3 dark:border-ink-800">
-              <p className="label-mono mb-2.5">Analysis cycle time</p>
+              <p className="label-mono mb-2.5">ASU research analysis time</p>
               {[
-                { label: 'Manual annotation', hours: 40, tone: 'bg-ink-400 dark:bg-ink-600' },
-                { label: 'This pipeline', hours: 2, tone: 'bg-accent-500' },
+                { label: 'Previous workflow', hours: 40, tone: 'bg-ink-400 dark:bg-ink-600' },
+                { label: 'AWS Lambda pipeline', hours: 2, tone: 'bg-accent-500' },
               ].map((row) => (
                 <div key={row.label} className="mb-2.5 last:mb-0">
                   <div className="mb-1 flex justify-between text-[11px]">
@@ -314,7 +312,7 @@ export default function TrackingDemo() {
                 </div>
               ))}
               <p className="mt-2 text-[11px] text-ink-500 dark:text-ink-400">
-                95% reduction per experimental cycle.
+                95% less analysis time in the research workflow.
               </p>
             </div>
 

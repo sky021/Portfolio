@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { impactMetrics } from '@/content/work'
 import { useCountUp, useRevealOnce } from '@/lib/hooks'
 
@@ -7,11 +8,13 @@ function MetricCard({
   value,
   label,
   detail,
+  slug,
   active,
 }: {
   value: string
   label: string
   detail?: string
+  slug: string
   active: boolean
 }) {
   // Animate only a single quantity. Leave ratios and text intact.
@@ -24,16 +27,17 @@ function MetricCard({
     : match?.[1] ?? value
 
   return (
-    <div className="border-l border-ink-200 pl-4 dark:border-ink-800">
-      <p className="font-mono text-xl font-semibold tracking-tight text-ink-900 tabular-nums dark:text-ink-50 min-[400px]:text-2xl sm:text-3xl xl:text-2xl">
+    <Link href={`/work/${slug}`} className="group border-l-2 border-ink-200 pl-4 transition-colors hover:border-accent-600 dark:border-ink-800 dark:hover:border-accent-400">
+      <span className="sr-only">{value}</span>
+      <p aria-hidden="true" className="font-mono text-xl font-semibold tracking-tight text-ink-900 tabular-nums dark:text-ink-50 min-[400px]:text-2xl sm:text-3xl xl:text-2xl">
         {display}
         <span className="text-accent-600 dark:text-accent-400">{match?.[2]}</span>
       </p>
-      <p className="mt-1.5 text-sm font-medium text-ink-800 dark:text-ink-200">
+      <p className="mt-1.5 text-sm font-medium text-ink-800 group-hover:underline dark:text-ink-200">
         {label}
       </p>
       {detail && <p className="mt-0.5 text-[12px] text-ink-500 dark:text-ink-400">{detail}</p>}
-    </div>
+    </Link>
   )
 }
 
@@ -42,15 +46,12 @@ export default function ImpactMetrics() {
 
   return (
     <section aria-label="Impact metrics" className="border-y border-ink-200 dark:border-ink-800">
-      <div ref={ref} className="container-page py-12 sm:py-16">
-        <p className="label-mono mb-8">Impact metrics</p>
-        <div className="grid grid-cols-2 gap-y-8 gap-x-6 sm:grid-cols-3 xl:grid-cols-6">
+      <div ref={ref} className="container-page py-8 sm:py-10">
+        <div className="grid gap-5 sm:grid-cols-3">
           {impactMetrics.map((metric) => (
             <MetricCard
               key={metric.label}
-              value={metric.value}
-              label={metric.label}
-              detail={metric.detail}
+              {...metric}
               active={revealed}
             />
           ))}

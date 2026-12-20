@@ -91,19 +91,14 @@ console.log('\n== lambdalens: pipeline behaviour ==')
     optimized.view.coldStarts <= optimized.view.processed + MAX_WORKERS
   )
 
-  check(
-    'optimized profile processes more frames than baseline',
-    optimized.view.processed > baseline.view.processed,
-    `${optimized.view.processed} vs ${baseline.view.processed}`
-  )
-
-  const optimizedSpend = (optimized.view.processed / 1000) * PROFILES.optimized.relativeCost
-  const baselineEquivalent = (optimized.view.processed / 1000) * PROFILES.baseline.relativeCost
-  check(
-    'optimized profile halves cost for the same frame count',
-    Math.abs(optimizedSpend / baselineEquivalent - 0.5) < 0.001,
-    `ratio ${(optimizedSpend / baselineEquivalent).toFixed(3)}`
-  )
+  check('both profiles see the same input', baseline.view.sourceFrames === optimized.view.sourceFrames)
+  check('baseline selects every candidate', baseline.view.selectedFrames === baseline.view.sourceFrames)
+  check('ten-second sampling selects one in ten', optimized.view.selectedFrames === Math.ceil(baseline.view.sourceFrames / 10))
+  check('sampling reduces the backlog', optimized.peakQueue < baseline.peakQueue)
+  for (const { view } of [baseline, optimized]) {
+    check('all selected frames accounted for',
+      view.selectedFrames === view.processed + view.activeWorkers + view.queueDepth + view.dropped)
+  }
 
   check(
     'average latency is positive and finite',
