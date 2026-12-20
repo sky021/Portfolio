@@ -6,8 +6,6 @@ const recommendation = {
   author: 'Sarthak Mohanty',
   relationship: 'Managed Akash directly at LTIMindtree',
   date: 'Aug 31, 2025',
-  role:
-    'AI Evangelist @ ITM | Agentic AI, Generative AI, AI Data Platforms & Analytics | Delivering AI-infused solutions with a strong focus on Responsible AI',
   paragraphs: [
     'I worked with Akash for 2 years at LTIMindtree, and he stood out from day one. He ramped up quickly on a complex Customer Data Management project, mastered Oracle SQL and Fusion CDM architecture, and delivered solutions that reduced client operational costs by 20%, which led to follow-on business.',
     'Akash is not just technically sharp, he takes full ownership, asks thoughtful questions, and mentors teammates effectively. He is reliable, adaptable, and thrives under pressure. I recommend Akash without hesitation. He is the kind of engineer who raises the bar.',
@@ -29,7 +27,7 @@ export default function Recommendation() {
               id="recommendation-title"
               className="mt-3 text-3xl font-bold tracking-tight text-ink-900 dark:text-ink-50 sm:text-4xl"
             >
-              What it is like to work with me
+              Working with me
             </h2>
 
             <figure className="mt-8 border-l-2 border-accent-500 pl-6 sm:pl-8">
@@ -43,9 +41,6 @@ export default function Recommendation() {
                 <div>
                   <p className="font-semibold text-ink-900 dark:text-ink-50">
                     {recommendation.author}
-                  </p>
-                  <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-ink-500 dark:text-ink-400">
-                    {recommendation.role}
                   </p>
                   <p className="mt-1 font-mono text-[11px] text-ink-500 dark:text-ink-400">
                     {recommendation.relationship} | {recommendation.date}

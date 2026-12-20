@@ -49,14 +49,12 @@ export default function Contact() {
       <div className="container-page">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
           <div>
-            <p className="label-mono">Contact</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink-900 text-balance dark:text-ink-50 sm:text-4xl">
-              Let&apos;s Build Something Meaningful
+              Get in touch
             </h2>
             <p className="mt-4 text-[17px] leading-relaxed text-ink-600 dark:text-ink-400">
-              I&apos;m open to software engineering opportunities where I can solve challenging problems,
-              take ownership, and build products that deliver real value. If my experience aligns
-              with what your team is building, I&apos;d love to connect and learn more.
+              Working on an interesting problem or looking for someone to help build a product?
+              I’d love to hear from you.
             </p>
 
             <ul className="mt-8 space-y-3">

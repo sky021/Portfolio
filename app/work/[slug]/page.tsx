@@ -57,7 +57,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const next = caseStudies[(currentIndex + 1) % caseStudies.length]
 
   return (
-    <article className="container-page py-16 sm:py-20">
+    <article className="container-page pb-16 pt-24 sm:pt-28">
       <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-1.5 text-sm">
         <Link
           href="/work"
@@ -89,26 +89,19 @@ export default async function CaseStudyPage({ params }: PageProps) {
         ))}
       </header>
 
-      {/* Outcomes up front: the reason to keep reading. */}
-      <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {study.outcomes.map((outcome, index) => (
-          <Reveal key={outcome.label} delay={index * 60}>
-            <div className="surface h-full p-4">
-              <p className="font-mono text-2xl font-semibold tracking-tight text-accent-600 dark:text-accent-300">
+      {study.outcomes.length > 0 && (
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {study.outcomes.map((outcome, index) => (
+            <Reveal key={outcome.label} delay={index * 60} className="border-l-2 border-accent-500/50 pl-4">
+              <p className="font-mono text-2xl font-semibold tracking-tight text-accent-700 dark:text-accent-300">
                 {outcome.value}
               </p>
-              <p className="mt-1.5 text-sm font-medium text-ink-800 dark:text-ink-200">
-                {outcome.label}
-              </p>
-              {outcome.detail && (
-                <p className="mt-0.5 text-[12px] text-ink-500 dark:text-ink-400">
-                  {outcome.detail}
-                </p>
-              )}
-            </div>
-          </Reveal>
-        ))}
-      </div>
+              <p className="mt-1 text-sm">{outcome.label}</p>
+              {outcome.detail && <p className="mt-1 text-sm text-ink-600 dark:text-ink-400">{outcome.detail}</p>}
+            </Reveal>
+          ))}
+        </div>
+      )}
 
       {study.demo && (
         <section className="mt-14" aria-label="Interactive demo">
@@ -177,12 +170,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   </li>
                 ))}
               </ul>
-            </section>
-          )}
-          {study.roadmap && (
-            <section className="mt-12">
-              <SectionTitle>Future roadmap</SectionTitle>
-              <div className="prose-body"><p>{study.roadmap}</p></div>
             </section>
           )}
         </div>

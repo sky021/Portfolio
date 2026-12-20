@@ -11,21 +11,17 @@ export const metadata: Metadata = {
   title: 'Work',
   description,
   alternates: { canonical: '/work' },
-  openGraph: { title: 'Work | Akash Agrawal', description, url: '/work' },
-  twitter: { card: 'summary_large_image', title: 'Work | Akash Agrawal', description },
+  openGraph: { title: 'Work | Akash Agrawal', description, images: ['/opengraph-image'], url: '/work' },
+  twitter: { card: 'summary_large_image', title: 'Work | Akash Agrawal', description, images: ['/opengraph-image'] },
 }
 
 export default function WorkIndexPage() {
   return (
-    <div className="container-page py-16 sm:py-24">
+    <div className="container-page pb-16 pt-24 sm:pt-28">
       <header className="max-w-3xl">
-        <p className="label-mono">Work</p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight text-ink-900 text-balance dark:text-ink-50 sm:text-5xl">
           Products and case studies
         </h1>
-        <p className="mt-4 text-lg leading-relaxed text-ink-600 dark:text-ink-400">
-          Visit my live product, try four browser demos, or explore the decisions behind each project.
-        </p>
       </header>
 
       <div className="mt-12">
@@ -34,7 +30,6 @@ export default function WorkIndexPage() {
 
       <section aria-labelledby="case-studies-heading" className="mt-16">
         <div className="max-w-2xl">
-          <p className="label-mono">Architecture and outcomes</p>
           <h2
             id="case-studies-heading"
             className="mt-3 text-2xl font-bold tracking-tight text-ink-900 dark:text-ink-50 sm:text-3xl"

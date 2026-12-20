@@ -8,7 +8,6 @@ export default function Experience() {
     <section id="experience" className="border-t border-ink-200 py-20 dark:border-ink-800 sm:py-28">
       <div className="container-page">
         <div className="max-w-2xl">
-          <p className="label-mono">Career timeline</p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink-900 text-balance dark:text-ink-50 sm:text-4xl">
             Professional Experience
           </h2>
@@ -19,17 +18,11 @@ export default function Experience() {
             <li key={`${role.company}-${role.period}`}>
               <Reveal delay={index * 70}>
                 <div className="surface p-5 sm:p-6">
-                  <div className="grid gap-5 sm:grid-cols-[140px_minmax(0,1fr)] sm:gap-8">
+                  <div className="grid gap-5 sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-8">
                     <div>
                       <p className="font-mono text-sm font-semibold text-ink-900 dark:text-ink-100">
                         {role.period}
                       </p>
-                      {role.current && (
-                        <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                          current
-                        </span>
-                      )}
                       <p className="mt-2 text-[12px] text-ink-500 dark:text-ink-400">
                         {role.location}
                       </p>
@@ -44,10 +37,6 @@ export default function Experience() {
                         {role.client && (
                           <span className="text-ink-500 dark:text-ink-400"> — {role.client}</span>
                         )}
-                      </p>
-
-                      <p className="mt-3 text-[15px] leading-relaxed text-ink-600 dark:text-ink-400">
-                        {role.summary}
                       </p>
 
                       <ul className="mt-4 space-y-2">

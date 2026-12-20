@@ -8,7 +8,7 @@ import { profile } from '@/content/work'
 const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://agrawalakash.com').origin
 
 const description = profile.bio
-const title = 'Akash Agrawal | Software Engineer – AI, Backend & Cloud'
+const title = `${profile.name} | ${profile.headline} in Tempe, Arizona`
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -17,23 +17,6 @@ export const metadata: Metadata = {
     template: '%s | Akash Agrawal',
   },
   description,
-  keywords: [
-    'Software Engineer',
-    'AI Engineer',
-    'Machine Learning Engineer',
-    'Backend Engineer',
-    'Cloud Engineer',
-    'Full-Stack Engineer',
-    'LangChain',
-    'RAG',
-    'FastAPI',
-    'AWS Lambda',
-    'Next.js',
-    'TypeScript',
-    'Python',
-    'Arizona State University',
-    'Akash Agrawal',
-  ],
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
   alternates: { canonical: '/' },
@@ -82,7 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     name: profile.name,
     url: siteUrl,
     image: `${siteUrl}/images/Photo.png`,
-    jobTitle: 'Software Engineer',
+    jobTitle: profile.headline,
     description: profile.bio,
     email: profile.email,
     sameAs: [profile.links.linkedin, profile.links.github],

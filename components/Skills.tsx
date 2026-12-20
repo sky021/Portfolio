@@ -4,10 +4,9 @@ import Reveal from '@/components/Reveal'
 
 export default function Skills() {
   return (
-    <section id="skills" className="border-t border-ink-200 py-20 dark:border-ink-800 sm:py-28">
+    <section id="skills" className="border-t border-ink-200 pt-14 dark:border-ink-800 sm:pt-20">
       <div className="container-page">
         <div className="max-w-2xl">
-          <p className="label-mono">Technical depth</p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink-900 text-balance dark:text-ink-50 sm:text-4xl">
             Technical Skills
           </h2>
@@ -36,7 +35,7 @@ export default function Skills() {
         </div>
 
         <h2 className="mt-14 text-2xl font-bold tracking-tight text-ink-900 dark:text-ink-50 sm:text-3xl">
-          Education and Achievements
+          Education
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {education.map((entry, index) => (
@@ -50,11 +49,11 @@ export default function Skills() {
                       {entry.school} · {entry.location}
                     </p>
                     <p className="mt-0.5 font-mono text-[12px] text-ink-500 dark:text-ink-400">
-                      {entry.period}{entry.gpa && ` · GPA ${entry.gpa}`}
+                      {entry.period}
                     </p>
-                    <p className="mt-2.5 text-[13px] leading-relaxed text-ink-500 dark:text-ink-400">
+                    {entry.courses.length > 0 && <p className="mt-2.5 text-[13px] leading-relaxed text-ink-500 dark:text-ink-400">
                       {entry.courses.join(' · ')}
-                    </p>
+                    </p>}
                   </div>
                 </div>
               </div>

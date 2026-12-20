@@ -9,18 +9,17 @@ export default function SelectedWork() {
   const remaining = engineeringStudies.length - featuredCaseStudies.length
 
   return (
-    <section id="work" className="py-20 sm:py-28">
+    <section id="work" className="py-14 sm:py-20">
       <div className="container-page">
         <CurrentProjects />
 
         <div className="mt-16 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="label-mono">Interactive demos</p>
             <h2 className="mt-3 text-2xl font-bold tracking-tight text-ink-900 text-balance dark:text-ink-50 sm:text-3xl">
               Engineering Case Studies
             </h2>
             <p className="mt-3 text-[16px] leading-relaxed text-ink-600 dark:text-ink-400">
-              Working demos with the architecture, decisions, and tradeoffs behind each system.
+              Try four browser demos and explore how the systems work.
             </p>
           </div>
           <Link
@@ -73,7 +72,7 @@ export default function SelectedWork() {
                   </div>
 
                   <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-700 dark:text-accent-300">
-                    Explore the demo and architecture
+                    Try the demo
                     <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
                 </Link>
@@ -84,15 +83,12 @@ export default function SelectedWork() {
 
         {remaining > 0 && (
           <p className="mt-6 text-sm text-ink-500 dark:text-ink-400">
-            Explore {remaining} more case studies, including legal-risk detection, course generation,
-            financial automation, and customer data consolidation.{' '}
             <Link
               href="/work"
               className="font-semibold text-accent-700 hover:underline dark:text-accent-300"
             >
-              Browse all work
+              Explore {remaining} more case studies
             </Link>
-            .
           </p>
         )}
       </div>
