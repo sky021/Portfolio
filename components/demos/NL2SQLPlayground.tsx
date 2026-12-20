@@ -338,21 +338,6 @@ export default function NL2SQLPlayground() {
             </button>
           </>
         }
-        footer={
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-2">
-              <span className="chip">Agent limit of 3 attempts including the first query</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setSandboxOpen((open) => !open)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-700 hover:text-accent-800 dark:hover:text-accent-200 dark:text-accent-300"
-            >
-              <TerminalIcon className="h-3.5 w-3.5" />
-              {sandboxOpen ? 'Hide SQL sandbox' : 'Write your own SQL'}
-            </button>
-          </div>
-        }
       >
         <div className="grid gap-6 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)]">
           {/* Question picker */}
@@ -365,6 +350,7 @@ export default function NL2SQLPlayground() {
                   <li key={scenario.id}>
                     <button
                       type="button"
+                      aria-pressed={isSelected}
                       onClick={() => selectScenario(scenario)}
                       className={`w-full rounded-lg border px-3 py-2.5 text-left text-[13px] leading-snug transition-colors ${
                         isSelected
@@ -503,33 +489,50 @@ export default function NL2SQLPlayground() {
           </div>
         </div>
 
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-ink-200 pt-5 dark:border-ink-800">
+          <div className="flex flex-wrap gap-2">
+            <span className="chip">Agent limit of 3 attempts including the first query</span>
+          </div>
+          <button
+            type="button"
+            aria-expanded={sandboxOpen}
+            onClick={() => setSandboxOpen((open) => !open)}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-700 hover:text-accent-800 dark:hover:text-accent-200 dark:text-accent-300"
+          >
+            <TerminalIcon className="h-3.5 w-3.5" />
+            {sandboxOpen ? 'Hide SQL sandbox' : 'Write your own SQL'}
+          </button>
+        </div>
+
         {sandboxOpen && (
           <div className="mt-6 border-t border-ink-200 pt-5 dark:border-ink-800">
-            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <p className="label-mono">SQL sandbox</p>
-                <p className="mt-1 text-[13px] text-ink-600 dark:text-ink-400">
-                  Same engine, no guardrails. Try a join, an aggregate, a HAVING clause, or a
-                  column that does not exist.
-                </p>
-              </div>
-              <button type="button" onClick={runSandbox} className="btn-primary !px-4 !py-2 !text-xs">
-                <PlayIcon className="h-3 w-3" />
-                Execute
-              </button>
-            </div>
+            <p className="label-mono">SQL sandbox</p>
+            <p className="mb-2.5 mt-1 text-[13px] text-ink-600 dark:text-ink-400">
+              Run a SELECT query against the sample tables in your browser. Try a join or an aggregate.
+            </p>
 
             <textarea
               value={sandboxSql}
-              onChange={(event) => setSandboxSql(event.target.value)}
+              onChange={(event) => {
+                setSandboxSql(event.target.value)
+                setSandboxResult(null)
+                setSandboxError(null)
+              }}
               spellCheck={false}
               rows={6}
               aria-label="SQL query"
               className="scrollbar-slim w-full resize-y rounded-lg border border-ink-200 bg-ink-50 p-3.5 font-mono text-[12.5px] leading-relaxed text-ink-800 outline-none focus:border-accent-500 dark:border-ink-800 dark:bg-ink-950/70 dark:text-ink-200"
             />
 
+            <div className="mt-2">
+              <button type="button" onClick={runSandbox} className="btn-primary !px-4 !py-2 !text-xs">
+                <PlayIcon className="h-3 w-3" />
+                Execute
+              </button>
+            </div>
+
             {sandboxError && (
-              <p className="mt-3 rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 font-mono text-[12px] text-rose-700 dark:text-rose-300">
+              <p role="alert" className="mt-3 break-words rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 font-mono text-[12px] text-rose-700 dark:text-rose-300">
                 SqlError: {sandboxError}
               </p>
             )}

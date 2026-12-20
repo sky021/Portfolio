@@ -317,11 +317,12 @@ export default function LambdaLensPipeline() {
           </>
         }
       >
+        <p className="mb-1 text-xs text-ink-600 dark:text-ink-400 md:hidden">Scroll sideways to follow the pipeline.</p>
         <div tabIndex={0} role="region" aria-label="Pipeline diagram" className="scrollbar-slim -mx-1 overflow-x-auto px-1">
           <Topology view={view} />
         </div>
 
-        <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,300px)]">
+        <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,300px)]">
           <div>
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
               <Stat label="Processed" value={view.processed.toLocaleString('en-US')} hint="frames" />
@@ -336,7 +337,7 @@ export default function LambdaLensPipeline() {
 
             <div className="mt-2.5 rounded-lg border border-ink-200 p-3 dark:border-ink-800">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <p className="label-mono">Selected for recognition</p>
+                <p className="label-mono">Selected for recognition</p>
                 <p className="font-mono text-sm font-semibold tabular-nums text-ink-900 dark:text-ink-50">
                   {view.selectedFrames} of {view.sourceFrames}
                 </p>
@@ -363,7 +364,7 @@ export default function LambdaLensPipeline() {
                   <p className="text-ink-400">Waiting for the first invocation…</p>
                 )}
                 {view.logs.map((line) => (
-                  <p key={line.id} className="whitespace-nowrap">
+                  <p key={line.id} className="break-words sm:whitespace-nowrap">
                     <span className="text-ink-400">{line.time}</span>{' '}
                     <span className={line.level === 'WARN' ? 'text-amber-400' : 'text-emerald-400'}>
                       {line.level}

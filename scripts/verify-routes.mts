@@ -146,6 +146,19 @@ for (const expectation of expectations) {
   // Any local asset the page references must resolve. This is what caught the
   // original 404ing images.
   if (contentType.includes('text/html')) {
+    if (expectedStatus === 200) {
+      const resumeLinks = [...body.matchAll(/<a\b[^>]*\bhref="([^"]+\.pdf)"[^>]*>/gi)]
+      const hasResume = (section: string) => section.includes(`href="${profile.links.resume}"`)
+      const header = body.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? ''
+      const footer = body.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1] ?? ''
+      report(hasResume(header) && hasResume(footer) && resumeLinks.every((link) => link[1] === profile.links.resume),
+        `${expectation.path} header and footer use the approved PDF path`)
+      const imagePath = expectation.path.startsWith('/work/') ? expectation.path + '/opengraph-image' : '/opengraph-image'
+      for (const tag of ['og:image', 'twitter:image']) {
+        const url = body.match(new RegExp(`<meta (?:property|name)="${tag}" content="([^"]+)"`))?.[1]
+        report(!!url && new URL(url, base).pathname === imagePath, `${expectation.path} ${tag} points to ${imagePath}`)
+      }
+    }
     const assets = new Set<string>()
     for (const match of body.matchAll(/(?:src|href)="(\/[^"?#]*\.(?:png|jpe?g|svg|webp|ico|pdf|css|js))/g)) {
       assets.add(match[1])

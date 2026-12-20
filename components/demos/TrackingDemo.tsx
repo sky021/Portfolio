@@ -281,7 +281,7 @@ export default function TrackingDemo() {
             <Stat label="Predicting" value={String(hud.lost)} hint="inside occlusion" />
             <Stat label="Re-identified" value={String(hud.reids)} hint="identity recovered" />
             <Stat label="Tracks created" value={String(hud.total)} hint="cumulative" />
-            <Stat label="Fragmentations" value={String(hud.fragmentations)} hint="identity lost" />
+            <Stat label="Track breaks" value={String(hud.fragmentations)} hint="identity lost" />
             <Stat
               label="Render"
               value={fps > 0 ? `${fps.toFixed(0)} fps` : 'static'}
@@ -291,10 +291,10 @@ export default function TrackingDemo() {
 
           <div className="space-y-3">
             <div className="rounded-lg border border-ink-200 p-3 dark:border-ink-800">
-              <p className="label-mono mb-2.5">Analysis cycle time</p>
+              <p className="label-mono mb-2.5">ASU research analysis time</p>
               {[
-                { label: 'Manual annotation', hours: 40, tone: 'bg-ink-400 dark:bg-ink-600' },
-                { label: 'This pipeline', hours: 2, tone: 'bg-accent-500' },
+                { label: 'Previous workflow', hours: 40, tone: 'bg-ink-400 dark:bg-ink-600' },
+                { label: 'AWS Lambda pipeline', hours: 2, tone: 'bg-accent-500' },
               ].map((row) => (
                 <div key={row.label} className="mb-2.5 last:mb-0">
                   <div className="mb-1 flex justify-between text-[11px]">
@@ -312,7 +312,7 @@ export default function TrackingDemo() {
                 </div>
               ))}
               <p className="mt-2 text-[11px] text-ink-500 dark:text-ink-400">
-                95% reduction per experimental cycle.
+                95% less analysis time in the research workflow.
               </p>
             </div>
 
